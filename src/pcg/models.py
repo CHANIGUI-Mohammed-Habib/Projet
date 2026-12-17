@@ -85,3 +85,11 @@ def build_model(name: str, **kwargs) -> nn.Module:
 
 def count_parameters(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
+
+
+def load_checkpoint(path) -> nn.Module:
+    """Recharge un modèle sauvegardé par scripts/train.py (nom, hyperparamètres et poids)."""
+    ckpt = torch.load(path, map_location="cpu", weights_only=False)
+    model = build_model(ckpt["model"], **ckpt["model_kwargs"])
+    model.load_state_dict(ckpt["state_dict"])
+    return model.eval()

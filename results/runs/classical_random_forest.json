@@ -1,0 +1,36 @@
+{
+  "name": "classical_random_forest",
+  "model": "random_forest",
+  "n_features": 81,
+  "threshold": 0.20613293411446637,
+  "train_time_s": 3.2108170986175537,
+  "model_bytes_pickle": 8156519,
+  "val": {
+    "se": 0.9897959183673469,
+    "sp": 0.7584415584415585,
+    "macc": 0.8741187384044526,
+    "macc_good_quality": 0.8873239436619718,
+    "threshold": 0.20613293411446637,
+    "n_records": 483
+  },
+  "test": {
+    "se": 0.9494949494949495,
+    "sp": 0.751937984496124,
+    "macc": 0.8507164669955367,
+    "macc_good_quality": 0.8720286027185467,
+    "threshold": 0.20613293411446637,
+    "n_records": 486
+  },
+  "top_features": [
+    "mel31_std",
+    "zcr",
+    "mel30_std",
+    "mel29_std",
+    "mel28_std",
+    "mel27_std",
+    "mel26_std",
+    "mel24_std",
+    "mel25_std",
+    "spectral_centroid"
+  ]
+}

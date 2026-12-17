@@ -1,0 +1,24 @@
+{
+  "name": "classical_logreg",
+  "model": "logreg",
+  "n_features": 81,
+  "threshold": 0.43642644559064847,
+  "train_time_s": 0.35596752166748047,
+  "model_bytes_pickle": 1380,
+  "val": {
+    "se": 0.9285714285714286,
+    "sp": 0.7688311688311689,
+    "macc": 0.8487012987012987,
+    "macc_good_quality": 0.8600603621730383,
+    "threshold": 0.43642644559064847,
+    "n_records": 483
+  },
+  "test": {
+    "se": 0.9090909090909091,
+    "sp": 0.7777777777777778,
+    "macc": 0.8434343434343434,
+    "macc_good_quality": 0.8496102557495329,
+    "threshold": 0.43642644559064847,
+    "n_records": 486
+  }
+}

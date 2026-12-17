@@ -64,3 +64,8 @@ def run_host(exe: str | Path, mode: str, data: np.ndarray, n_out: int) -> np.nda
     if out.size != n_out:
         raise RuntimeError(f"{mode} : {out.size} valeurs reçues, {n_out} attendues")
     return out
+
+
+def run_host_command(exe: str | Path, *args: str) -> str:
+    """Lance `host_test` (modes `bench`, `info`) et renvoie sa sortie texte."""
+    return subprocess.run([str(exe), *args], check=True, env=_env(), capture_output=True, text=True).stdout

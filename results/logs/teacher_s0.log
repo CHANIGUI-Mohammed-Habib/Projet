@@ -1,2 +1,5 @@
 teacher_s0 : 302033 paramètres, config {'epochs': 30, 'batch_size': 64, 'lr': 0.003, 'weight_decay': 0.001, 'patience': 10, 'freq_mask': 4, 'kd_alpha': 0.0, 'kd_temperature': 4.0, 'seed': 0, 'num_threads': 4}
 epoch 00 loss 0.4806 val MAcc 0.8886 (Se 0.969 Sp 0.808) 221s
+epoch 01 loss 0.3643 val MAcc 0.8879 (Se 0.898 Sp 0.878) 235s
+epoch 02 loss 0.3409 val MAcc 0.8797 (Se 0.949 Sp 0.810) 258s
+epoch 03 loss 0.3335 val MAcc 0.9106 (Se 0.980 Sp 0.842) 265s

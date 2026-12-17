@@ -21,15 +21,8 @@ import pandas as pd
 import torch
 
 from pcg.compression import fold_batchnorm, footprint
-from pcg.models import build_model, count_parameters
+from pcg.models import build_model, count_parameters, load_checkpoint
 from pcg.training import TrainConfig, evaluate, load_logmel, record_scores, train_model
-
-
-def load_checkpoint(path: str | Path) -> torch.nn.Module:
-    ckpt = torch.load(path, map_location="cpu", weights_only=False)
-    model = build_model(ckpt["model"], **ckpt["model_kwargs"])
-    model.load_state_dict(ckpt["state_dict"])
-    return model.eval()
 
 
 def model_kwargs(args) -> dict:
