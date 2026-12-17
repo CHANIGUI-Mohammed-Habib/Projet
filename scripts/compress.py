@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import pickle
 import time
 from pathlib import Path
 
@@ -110,6 +111,8 @@ def main() -> None:
     q = quantize_dscnn(student, calib)
     fp8 = {**footprint(folded, INPUT, 8), "flash_bytes": q.flash_bytes(), "peak_activation_bytes": q.peak_ram_bytes()}
     results.append(assess("student_int8_ptq", q.predict, specs, parts, fp8))
+    with open(art / "student_int8.pkl", "wb") as f:  # utilisé par scripts/demo.py
+        pickle.dump({"model": q, "threshold": results[-1]["threshold"]}, f)
     p8 = quantize_onnx_int8(p, art / "student_int8.onnx", calib)
     results.append(assess("student_int8_onnx", onnx_predictor(p8, threads=args.threads), specs, parts, fp8,
                           {"onnx_ms_1thread": onnx_latency_ms(p8)}))

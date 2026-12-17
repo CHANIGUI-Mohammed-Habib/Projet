@@ -1,0 +1,14 @@
+\section{Introduction}
+
+Les maladies cardiovasculaires sont la première cause de mortalité dans le monde. L'auscultation est l'examen de dépistage le moins coûteux, mais sa fiabilité dépend de l'expérience du praticien. Le phonocardiogramme (PCG) est l'enregistrement numérique de cette auscultation. Il ne demande qu'un microphone ou un capteur piézoélectrique. Il se prête donc à un dispositif portable et autonome, qui servirait de premier filtre avant l'orientation vers un cardiologue, en particulier là où l'échographie et l'ECG sont peu accessibles.
+
+Le PhysioNet/Computing in Cardiology Challenge 2016~\cite{clifford2016,liu2016database} a fixé le cadre de référence : classer chaque enregistrement en normal ou anormal, avec comme métrique la \emph{modified accuracy} $\mathrm{MAcc}=(\mathrm{Se}+\mathrm{Sp})/2$. Les meilleures méthodes atteignent environ 0,86 sur le test caché~\cite{potes2016,zabihi2016}. Elles combinent souvent une segmentation du cycle cardiaque par HSMM~\cite{springer2016}, des dizaines de caractéristiques et des ensembles de classifieurs. Ce coût est incompatible avec un microcontrôleur qui dispose de quelques centaines de kilo-octets de Flash et de quelques dizaines de kilo-octets de RAM.
+
+Ce travail traite les deux axes du problème ensemble. D'une part, la légèreté est un critère de conception dès le départ, pas une étape a posteriori. D'autre part, on mesure l'effet de chaque technique de compression, seule et combinée, sur la précision et sur l'empreinte réelle. Nos contributions sont les suivantes :
+\begin{itemize}
+  \item un pipeline \emph{sans segmentation} : filtre causal, log-mel à \SI{1}{\kilo\hertz}, fenêtres fixes de \SI{3}{\second}. Il est réalisable en flux sur la cible et son coût amont est négligeable ;
+  \item un DS-CNN de quelques milliers de paramètres, deux ordres de grandeur sous l'enseignant CNN, avec une étude de la largeur et de la profondeur ;
+  \item une étude contrôlée de la distillation, de l'élagage, de la factorisation à faible rang et de la quantification int8 entière, avec choix du seuil sur la validation et plusieurs graines ;
+  \item un moteur C99 sans allocation dynamique, vérifié bit-à-bit contre une implémentation de référence, qui donne la Flash et la RAM exactes de la chaîne complète (front-end compris).
+\end{itemize}
+Le code, les tests et les scripts de reproduction sont fournis avec le papier.

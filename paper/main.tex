@@ -1,0 +1,39 @@
+% Papier scientifique — Détection d'anomalies cardiaques sur PCG, modèle léger et déploiement embarqué.
+% Compiler sur Overleaf (pdfLaTeX) ou localement : latexmk -pdf main.tex
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\sisetup{output-decimal-marker={,}, group-separator={\,}, group-minimum-digits=4}
+\graphicspath{{../results/figures/}}
+
+\begin{document}
+
+\title{Détection d'anomalies cardiaques sur phonocardiogramme avec un réseau de moins de 4\,Ko :\\
+conception légère, compression et moteur int8 embarqué}
+
+\author{\IEEEauthorblockN{Mohammed-Habib CHANIGUI}
+\IEEEauthorblockA{Master 2 Ingénierie en Intelligence Artificielle}}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
