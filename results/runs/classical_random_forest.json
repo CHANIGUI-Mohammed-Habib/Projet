@@ -3,7 +3,7 @@
   "model": "random_forest",
   "n_features": 81,
   "threshold": 0.20613293411446637,
-  "train_time_s": 3.2108170986175537,
+  "train_time_s": 3.1551241874694824,
   "model_bytes_pickle": 8156519,
   "val": {
     "se": 0.9897959183673469,

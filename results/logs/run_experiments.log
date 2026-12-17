@@ -1,1 +1,5 @@
 === teacher_s0 (05:28) ===
+TEST teacher_s0: MAcc 0.8746 Se 0.7879 Sp 0.9612 (bonne qualité : 0.8934) en 6837s
+=== dscnn_w24_b4_s0 (07:23) ===
+TEST dscnn_w24_b4_s0: MAcc 0.8438 Se 0.7677 Sp 0.9199 (bonne qualité : 0.8649) en 1038s
+=== dscnn_w24_b4_s1 (07:40) ===

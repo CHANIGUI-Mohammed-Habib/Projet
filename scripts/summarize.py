@@ -18,7 +18,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from pcg.metrics import challenge_scores  # noqa: E402
+from pcg.metrics import bootstrap_macc_ci, challenge_scores  # noqa: E402
+from pcg.models import load_checkpoint  # noqa: E402
 from pcg.training import load_logmel, record_scores  # noqa: E402
 
 # Palette validée (skill dataviz, 3 premiers créneaux catégoriels, fond clair) et encres de texte.
@@ -157,6 +158,35 @@ def per_database(bundle_path: Path) -> pd.DataFrame:
     rows.append({"Base": "toutes", "N": len(test), "Anormaux": int(test["label"].sum()), "Se": fmt(s["se"]),
                  "Sp": fmt(s["sp"]), "MAcc": fmt(s["macc"])})
     return pd.DataFrame(rows)
+
+
+def table_uncertainty(runs, bundle_path: Path | None) -> pd.DataFrame:
+    """AUC (sans seuil) et IC 95 % bootstrap du MAcc test, recalculés à partir des checkpoints."""
+    from sklearn.metrics import roc_auc_score
+
+    index = pd.read_csv("data/splits.csv")
+    test = index[index["split"] == "test"].reset_index(drop=True)
+    specs = load_logmel("data/processed/logmel.npz")
+    y = test["label"].to_numpy()
+    rows = []
+    entries = [(k, r) for k, r in runs.items() if k.startswith(("teacher", "dscnn_w24_b4_s", "dscnn_w24_b4_kd_s"))]
+    for name, r in sorted(entries):
+        ckpt = Path("results/checkpoints") / f"{name}.pt"
+        if not ckpt.exists():
+            continue
+        sc = record_scores(load_checkpoint(ckpt), specs, test).to_numpy()
+        rows.append((name, sc, r["threshold"]))
+    if bundle_path is not None and bundle_path.exists():
+        with open(bundle_path, "rb") as f:
+            b = pickle.load(f)
+        rows.append(("int8 déployé (moteur C)", record_scores(b["model"].predict, specs, test).to_numpy(), b["threshold"]))
+    out = []
+    for name, sc, thr in rows:
+        pred = (sc >= thr).astype(int)
+        lo, hi = bootstrap_macc_ci(y, pred, n_boot=2000, seed=0)
+        out.append({"Modèle": name, "AUC test": fmt(roc_auc_score(y, sc)),
+                    "MAcc test": fmt(challenge_scores(y, pred)["macc"]), "IC 95 %": f"[{lo:.3f} ; {hi:.3f}]"})
+    return pd.DataFrame(out)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -308,6 +338,13 @@ def main() -> None:
             md += ["## Modèle int8 déployé : résultats par base (test)\n", pdb.to_markdown(index=False), "\n"]
             to_latex(pdb, TAB / "per_database.tex", "Modèle int8 déployé : performances par base sur le test.",
                      "tab:perdb")
+
+    unc = table_uncertainty(runs, Path("results/artifacts") / args.compression / "student_int8.pkl")
+    if not unc.empty:
+        md += ["## Incertitude : AUC et IC 95 % bootstrap du MAcc (test)\n", unc.to_markdown(index=False), "\n"]
+        tex = unc.assign(Modèle=unc["Modèle"].str.replace("_", r"\_", regex=False))
+        to_latex(tex, TAB / "uncertainty.tex", "AUC et intervalle de confiance à 95 \\% (bootstrap stratifié, 2000 tirages) "
+                 "du MAcc test.", "tab:uncertainty")
 
     fig_examples()
     fig_training(runs)

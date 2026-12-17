@@ -43,3 +43,19 @@ def test_best_threshold_separates_perfectly_separable_scores():
     t = best_threshold(y, scores)
     assert 0.35 < t <= 0.60
     assert challenge_scores(y, np.asarray(scores) >= t)["macc"] == 1.0
+
+
+from pcg.metrics import bootstrap_macc_ci
+
+
+def test_bootstrap_interval_contains_point_estimate_and_narrows_with_more_data():
+    rng = np.random.default_rng(0)
+    y_small = rng.integers(0, 2, 100)
+    pred_small = np.where(rng.random(100) < 0.85, y_small, 1 - y_small)
+    lo, hi = bootstrap_macc_ci(y_small, pred_small, n_boot=500, seed=0)
+    point = challenge_scores(y_small, pred_small)["macc"]
+    assert lo < point < hi
+    y_big = np.tile(y_small, 10)
+    pred_big = np.tile(pred_small, 10)
+    lo2, hi2 = bootstrap_macc_ci(y_big, pred_big, n_boot=500, seed=0)
+    assert (hi2 - lo2) < (hi - lo) / 2

@@ -4,3 +4,30 @@ epoch 01 loss 0.3643 val MAcc 0.8879 (Se 0.898 Sp 0.878) 235s
 epoch 02 loss 0.3409 val MAcc 0.8797 (Se 0.949 Sp 0.810) 258s
 epoch 03 loss 0.3335 val MAcc 0.9106 (Se 0.980 Sp 0.842) 265s
 epoch 04 loss 0.3131 val MAcc 0.8909 (Se 0.857 Sp 0.925) 227s
+epoch 05 loss 0.3001 val MAcc 0.8879 (Se 0.898 Sp 0.878) 239s
+epoch 06 loss 0.2997 val MAcc 0.9016 (Se 0.969 Sp 0.834) 238s
+epoch 07 loss 0.2809 val MAcc 0.9013 (Se 0.857 Sp 0.945) 249s
+epoch 08 loss 0.2612 val MAcc 0.8993 (Se 0.939 Sp 0.860) 226s
+epoch 09 loss 0.2511 val MAcc 0.9161 (Se 0.939 Sp 0.894) 224s
+epoch 10 loss 0.2400 val MAcc 0.9010 (Se 0.888 Sp 0.914) 223s
+epoch 11 loss 0.2256 val MAcc 0.9228 (Se 0.918 Sp 0.927) 226s
+epoch 12 loss 0.2211 val MAcc 0.9173 (Se 0.949 Sp 0.886) 225s
+epoch 13 loss 0.2012 val MAcc 0.9020 (Se 0.918 Sp 0.886) 225s
+epoch 14 loss 0.1856 val MAcc 0.9121 (Se 0.959 Sp 0.865) 222s
+epoch 15 loss 0.1638 val MAcc 0.9172 (Se 0.969 Sp 0.865) 221s
+epoch 16 loss 0.1423 val MAcc 0.9066 (Se 0.847 Sp 0.966) 224s
+epoch 17 loss 0.1373 val MAcc 0.9175 (Se 0.929 Sp 0.906) 224s
+epoch 18 loss 0.1126 val MAcc 0.9182 (Se 1.000 Sp 0.836) 224s
+epoch 19 loss 0.0990 val MAcc 0.9316 (Se 0.949 Sp 0.914) 223s
+epoch 20 loss 0.0858 val MAcc 0.9316 (Se 0.949 Sp 0.914) 221s
+epoch 21 loss 0.0690 val MAcc 0.9262 (Se 0.980 Sp 0.873) 219s
+epoch 22 loss 0.0593 val MAcc 0.9251 (Se 0.949 Sp 0.901) 222s
+epoch 23 loss 0.0477 val MAcc 0.9227 (Se 0.929 Sp 0.917) 220s
+epoch 24 loss 0.0397 val MAcc 0.9111 (Se 0.918 Sp 0.904) 222s
+epoch 25 loss 0.0327 val MAcc 0.9186 (Se 0.949 Sp 0.888) 222s
+epoch 26 loss 0.0308 val MAcc 0.9212 (Se 0.949 Sp 0.894) 222s
+epoch 27 loss 0.0252 val MAcc 0.9213 (Se 0.939 Sp 0.904) 222s
+epoch 28 loss 0.0265 val MAcc 0.9241 (Se 0.918 Sp 0.930) 223s
+epoch 29 loss 0.0227 val MAcc 0.9199 (Se 0.949 Sp 0.891) 220s
+arrêt précoce à l'époque 29
+TEST teacher_s0: MAcc 0.8746 Se 0.7879 Sp 0.9612 (bonne qualité : 0.8934) en 6837s
