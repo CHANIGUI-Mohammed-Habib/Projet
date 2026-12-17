@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Détection légère d'anomalies cardiaques sur PCG (PhysioNet/CinC 2016) avec compression et déploiement embarqué"
 requires-python = ">=3.11"
 dependencies = [
-  "numpy", "scipy", "pandas", "scikit-learn", "torch", "onnx", "onnxruntime", "onnxscript", "matplotlib", "pyyaml", "tqdm",
+  "numpy", "scipy", "pandas", "scikit-learn", "torch", "onnx", "onnxruntime", "onnxscript", "matplotlib", "pyyaml", "tqdm", "tabulate",
 ]
 
 [project.optional-dependencies]

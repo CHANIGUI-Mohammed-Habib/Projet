@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{Performances sur le test (moyenne $\pm$ écart-type sur les graines) et coût. MAcc (qualité) : test restreint aux enregistrements de bonne qualité.}
+\label{tab:models}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Modèle & Params & Flash fp32 & MACs & MAcc test & Se & Sp & MAcc (qualité) \\
+\midrule
+Caract. manuelles + rég. logistique & -- & 1 Ko* & -- & 0.843 & 0.909 & 0.778 & 0.850 \\
+Caract. manuelles + forêt aléatoire & -- & 7965 Ko* & -- & 0.851 & 0.949 & 0.752 & 0.872 \\
+\bottomrule
+\end{tabular}
+\end{table*}
