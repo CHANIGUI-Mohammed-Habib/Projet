@@ -66,6 +66,7 @@ def to_latex(df: pd.DataFrame, path: Path, caption: str, label: str, colfmt: str
     body = df.to_latex(index=False, escape=False, column_format=colfmt or "l" + "r" * (len(df.columns) - 1))
     body = body.replace("±", r"$\pm$").replace("%", r"\%")
     body = re.sub(r"(\d)\.(\d)", r"\1{,}\2", body)  # virgule décimale française
+    body = body.replace("-0{,}000", "0{,}000")
     env = "table*" if wide else "table"
     tex = (f"\\begin{{{env}}}[t]\n\\centering\n\\caption{{{caption}}}\n\\label{{{label}}}\n\\footnotesize\n"
            f"\\setlength{{\\tabcolsep}}{{3pt}}\n{body}\\end{{{env}}}\n")
@@ -86,7 +87,7 @@ def table_models(runs) -> pd.DataFrame:
                        ("classical_random_forest", "Caract. manuelles + forêt aléatoire")]:
         if key in runs:
             r = runs[key]
-            rows.append({"Modèle": label, "Params": "--", "Flash fp32": f"{r['model_bytes_pickle'] / 1024:.0f} Ko*",
+            rows.append({"Modèle": label, "Params": "--", "Flash fp32": f"{r['model_bytes_pickle'] / 1024:.0f} ko*",
                          "MACs": "--", "MAcc test": fmt(r["test"]["macc"]), "Se": fmt(r["test"]["se"]),
                          "Sp": fmt(r["test"]["sp"]), "MAcc (qualité)": fmt(r["test"]["macc_good_quality"])})
     groups = [("teacher", "Enseignant CNN (fp32)"), ("dscnn_w24_b4", "DS-CNN $C{=}24,B{=}4$ (fp32)"),
@@ -97,7 +98,7 @@ def table_models(runs) -> pd.DataFrame:
             continue
         fp = rs[0]["footprint_fp32"]
         rows.append({"Modèle": label + (f" [{len(rs)} graines]" if len(rs) > 1 else ""),
-                     "Params": f"{fp['params']:,}".replace(",", " "), "Flash fp32": f"{fp['flash_bytes'] / 1024:.1f} Ko",
+                     "Params": f"{fp['params']:,}".replace(",", " "), "Flash fp32": f"{fp['flash_bytes'] / 1024:.1f} ko",
                      "MACs": f"{fp['macs'] / 1e6:.2f} M", "MAcc test": pm([r["test"]["macc"] for r in rs]),
                      "Se": pm([r["test"]["se"] for r in rs]), "Sp": pm([r["test"]["sp"] for r in rs]),
                      "MAcc (qualité)": pm([r["test"]["macc_good_quality"] for r in rs])})
@@ -145,8 +146,8 @@ def table_compression(comp) -> pd.DataFrame:
         sparse = "sparsity" in c and c["sparsity"] > 0
         flash = c["sparse_flash_bytes"] if sparse else c["flash_bytes"]
         rows.append({"Variante": variant_name(c["variant"]), "Params non nuls": c["nonzero_params"],
-                     "Flash": f"{flash / 1024:.2f} Ko" if flash < 100 * 1024 else f"{flash / 1024:.0f} Ko",
-                     "RAM act.": f"{c['peak_activation_bytes'] / 1024:.1f} Ko", "MACs (M)": f"{c['macs'] / 1e6:.2f}",
+                     "Flash": f"{flash / 1024:.2f} ko" if flash < 100 * 1024 else f"{flash / 1024:.0f} ko",
+                     "RAM act.": f"{c['peak_activation_bytes'] / 1024:.1f} ko", "MACs (M)": f"{c['macs'] / 1e6:.2f}",
                      "MAcc test": fmt(c["test"]["macc"]),
                      "$\\Delta$ vs élève": f"{c['test']['macc'] - ref:+.3f}" if c["variant"].startswith("student") else "",
                      "Se": fmt(c["test"]["se"]), "Sp": fmt(c["test"]["sp"])})
@@ -239,7 +240,7 @@ def fig_pareto(comp, runs):
         ax.text(1.05, y_min + 0.008, f"élagage 90 % : MAcc {txt}", fontsize=6, color=INK2)
     ax.set_xscale("log")
     ax.set_ylim(y_min - 0.002, 0.895)
-    ax.set(xlabel="Taille du modèle en mémoire (Ko, échelle log)", ylabel="MAcc test")
+    ax.set(xlabel="Taille du modèle en mémoire (ko, échelle log)", ylabel="MAcc test")
     ax.legend(fontsize=6.5, loc="lower right")
     save(fig, "pareto_flash_macc")
 

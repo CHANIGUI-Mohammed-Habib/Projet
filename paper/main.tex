@@ -1,8 +1,14 @@
 % Papier scientifique — Détection d'anomalies cardiaques sur PCG, modèle léger et déploiement embarqué.
 % Compiler sur Overleaf (pdfLaTeX) ou localement : latexmk -pdf main.tex
 \documentclass[conference,a4paper]{IEEEtran}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]  % Times, comme IEEEtran sous pdfLaTeX
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+\fi
 \usepackage[french]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -13,11 +19,12 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{cite}
 \sisetup{output-decimal-marker={,}, group-separator={\,}, group-minimum-digits=4}
+\DeclareSIUnit{\byte}{o}  % octet : ko, Mo
 \graphicspath{{../results/figures/}}
 
 \begin{document}
 
-\title{Détection d'anomalies cardiaques sur phonocardiogramme avec un réseau de 5\,Ko :\\
+\title{Détection d'anomalies cardiaques sur phonocardiogramme avec un réseau de 5\,ko :\\
 conception légère, compression et moteur int8 embarqué}
 
 \author{\IEEEauthorblockN{Mohammed-Habib CHANIGUI}
