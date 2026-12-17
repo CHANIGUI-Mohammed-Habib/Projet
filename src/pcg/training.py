@@ -18,6 +18,7 @@ from .metrics import aggregate_by_record, best_threshold, challenge_scores
 
 WINDOW_FRAMES = 184  # 3 s de signal (ADR-0002)
 HOP_FRAMES = 94  # ~1,5 s
+KD_GRID = 8  # pas (en trames, 128 ms) du cache des logits de l'enseignant
 
 
 def load_logmel(path: str | Path) -> dict[str, np.ndarray]:
@@ -34,8 +35,10 @@ class WindowDataset(Dataset):
     """
 
     def __init__(self, specs: dict[str, np.ndarray], records: pd.DataFrame, train: bool = False,
-                 freq_mask: int = 0, seed: int = 0):
+                 freq_mask: int = 0, seed: int = 0, teacher_logits: dict[str, np.ndarray] | None = None):
         self.specs, self.train, self.freq_mask = specs, train, freq_mask
+        # Logits de l'enseignant pré-calculés tous les KD_GRID trames (voir teacher_logit_cache).
+        self.teacher_logits = teacher_logits
         self.rng = np.random.default_rng(seed)
         self.items: list[tuple[str, int, int]] = []  # (record_id, start_frame, label)
         for rid, label in zip(records["record_id"], records["label"]):
@@ -55,12 +58,15 @@ class WindowDataset(Dataset):
             n = spec.shape[1]
         if self.train:
             start = int(np.clip(start + self.rng.integers(-HOP_FRAMES // 2, HOP_FRAMES // 2 + 1), 0, n - WINDOW_FRAMES))
+            if self.teacher_logits is not None:
+                start -= start % KD_GRID  # aligné sur la grille du cache de l'enseignant
         w = LogMel.normalise(spec[:, start : start + WINDOW_FRAMES])
         if self.train and self.freq_mask:
             width = self.rng.integers(0, self.freq_mask + 1)
             f0 = self.rng.integers(0, w.shape[0] - width + 1)
             w[f0 : f0 + width] = 0.0
-        return torch.from_numpy(w)[None], torch.tensor(label, dtype=torch.float32), i
+        t = float(self.teacher_logits[rid][min(start // KD_GRID, len(self.teacher_logits[rid]) - 1)]) if self.teacher_logits is not None else float("nan")
+        return torch.from_numpy(w)[None], torch.tensor(label, dtype=torch.float32), i, torch.tensor(t)
 
 
 @dataclass
@@ -81,7 +87,7 @@ class TrainConfig:
 def predict_windows(model: nn.Module, ds: WindowDataset, batch_size: int = 256) -> np.ndarray:
     model.eval()
     out = np.empty(len(ds), dtype=np.float32)
-    for x, _, idx in DataLoader(ds, batch_size=batch_size):
+    for x, _, idx, _ in DataLoader(ds, batch_size=batch_size):
         out[idx.numpy()] = torch.sigmoid(model(x)).numpy()
     return out
 
@@ -117,12 +123,47 @@ def _kd_loss(student_logits, teacher_logits, y, alpha, T, pos_weight):
     return (1 - alpha) * hard + alpha * soft
 
 
+@torch.no_grad()
+def teacher_logit_cache(teacher: nn.Module, specs, records: pd.DataFrame, batch_size: int = 256,
+                        log=print) -> dict[str, np.ndarray]:
+    """Logits de l'enseignant pour toutes les fenêtres débutant à un multiple de KD_GRID trames.
+
+    Calculés une seule fois au lieu d'à chaque lot : la distillation coûte alors
+    le même temps qu'un entraînement normal de l'élève.
+    """
+    t0 = time.time()
+    teacher.eval()
+    items: list[tuple[str, int]] = []
+    for rid in records["record_id"]:
+        n = specs[rid].shape[1]
+        items += [(rid, s) for s in range(0, max(n - WINDOW_FRAMES, 0) + 1, KD_GRID)]
+    out = {rid: np.zeros(max(specs[rid].shape[1] - WINDOW_FRAMES, 0) // KD_GRID + 1, dtype=np.float32)
+           for rid in records["record_id"]}
+    for b in range(0, len(items), batch_size):
+        chunk = items[b : b + batch_size]
+        xs = []
+        for rid, s in chunk:
+            spec = specs[rid].astype(np.float32)
+            if spec.shape[1] < WINDOW_FRAMES:
+                spec = np.tile(spec, (1, int(np.ceil(WINDOW_FRAMES / spec.shape[1]))))
+            xs.append(LogMel.normalise(spec[:, s : s + WINDOW_FRAMES]))
+        logits = teacher(torch.from_numpy(np.stack(xs))[:, None]).numpy()
+        for (rid, s), z in zip(chunk, logits):
+            out[rid][s // KD_GRID] = z
+    log(f"cache enseignant : {len(items)} fenêtres en {time.time() - t0:.0f} s")
+    return out
+
+
 def train_model(model: nn.Module, specs, train_rec: pd.DataFrame, val_rec: pd.DataFrame, cfg: TrainConfig,
-                teacher: nn.Module | None = None, log=print) -> tuple[nn.Module, dict]:
+                teacher: nn.Module | None = None, log=print,
+                teacher_cache: dict[str, np.ndarray] | None = None) -> tuple[nn.Module, dict]:
     """Entraîne avec arrêt précoce sur le MAcc de validation (niveau enregistrement, seuil optimal)."""
     torch.manual_seed(cfg.seed)
     torch.set_num_threads(cfg.num_threads)
-    ds = WindowDataset(specs, train_rec, train=True, freq_mask=cfg.freq_mask, seed=cfg.seed)
+    cache = teacher_cache
+    if cache is None and teacher is not None and cfg.kd_alpha > 0:
+        cache = teacher_logit_cache(teacher, specs, train_rec, log=log)
+    ds = WindowDataset(specs, train_rec, train=True, freq_mask=cfg.freq_mask, seed=cfg.seed, teacher_logits=cache)
     gen = torch.Generator().manual_seed(cfg.seed)
     loader = DataLoader(ds, batch_size=cfg.batch_size, shuffle=True, generator=gen, drop_last=True)
     labels = np.array([it[2] for it in ds.items])
@@ -138,11 +179,8 @@ def train_model(model: nn.Module, specs, train_rec: pd.DataFrame, val_rec: pd.Da
     for epoch in range(cfg.epochs):
         model.train()
         t0, total = time.time(), 0.0
-        for x, y, _ in loader:
-            t_logits = None
-            if teacher is not None and cfg.kd_alpha > 0:
-                with torch.no_grad():
-                    t_logits = teacher(x)
+        for x, y, _, t in loader:
+            t_logits = t if cache is not None else None
             loss = _kd_loss(model(x), t_logits, y, cfg.kd_alpha, cfg.kd_temperature, pos_weight)
             opt.zero_grad()
             loss.backward()

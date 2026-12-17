@@ -13,3 +13,4 @@ paper/*.out
 paper/*.bbl
 paper/*.blg
 *.egg-info/
+results/cache/

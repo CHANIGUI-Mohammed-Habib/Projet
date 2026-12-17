@@ -17,12 +17,13 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 
 from pcg.compression import fold_batchnorm, footprint
 from pcg.models import build_model, count_parameters, load_checkpoint
-from pcg.training import TrainConfig, evaluate, load_logmel, record_scores, train_model
+from pcg.training import TrainConfig, evaluate, load_logmel, record_scores, teacher_logit_cache, train_model
 
 
 def model_kwargs(args) -> dict:
@@ -65,8 +66,18 @@ def main() -> None:
     print(f"{args.name} : {count_parameters(model)} paramètres, config {asdict(cfg)}", flush=True)
 
     t0 = time.time()
+    cache = None
+    if teacher is not None and args.kd_alpha > 0:
+        # Les logits de l'enseignant ne dépendent ni de la graine ni de l'élève : calculés une fois, réutilisés.
+        cache_file = out / "cache" / f"{Path(args.teacher).stem}_logits.npz"
+        if cache_file.exists():
+            cache = load_logmel(cache_file)
+        else:
+            cache = teacher_logit_cache(teacher, specs, parts["train"], log=lambda s: print(s, flush=True))
+            cache_file.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(cache_file, **cache)
     model, info = train_model(model, specs, parts["train"], parts["val"], cfg, teacher=teacher,
-                              log=lambda s: print(s, flush=True))
+                              log=lambda s: print(s, flush=True), teacher_cache=cache)
     train_time = time.time() - t0
 
     thr = info["threshold"]
