@@ -60,7 +60,7 @@ class DSCNN(nn.Module):
 class TeacherCNN(nn.Module):
     """CNN 2D classique (convolutions pleines, type VGG) servant d'enseignant pour la distillation."""
 
-    def __init__(self, channels: tuple[int, ...] = (32, 64, 128, 128), dropout: float = 0.3):
+    def __init__(self, channels: tuple[int, ...] = (16, 32, 64, 128), dropout: float = 0.3):
         super().__init__()
         layers: list[nn.Module] = []
         c_in = 1

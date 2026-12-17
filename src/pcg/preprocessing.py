@@ -9,18 +9,25 @@ BAND_HZ = (25.0, 400.0)
 FILTER_ORDER = 4
 
 
-def preprocess(x: np.ndarray, fs: int) -> np.ndarray:
-    """Rééchantillonne à 1000 Hz, filtre 25-400 Hz (Butterworth, phase nulle) et standardise.
+def bandpass_sos() -> np.ndarray:
+    """Coefficients (sections biquadratiques) du passe-bande, partagés avec le moteur C."""
+    return sps.butter(FILTER_ORDER, BAND_HZ, btype="bandpass", fs=TARGET_FS, output="sos")
 
-    La standardisation (moyenne nulle, écart-type 1) rend la sortie indépendante
-    du gain du stéthoscope.
+
+def preprocess(x: np.ndarray, fs: int) -> np.ndarray:
+    """Rééchantillonne à 1000 Hz, filtre 25-400 Hz (Butterworth causal) et standardise.
+
+    Le filtre est causal (`sosfilt`, un seul passage) et non à phase nulle
+    (`sosfiltfilt`) : c'est le seul réalisable en flux sur la cible, et le moteur C
+    applique exactement les mêmes sections biquadratiques. La standardisation
+    (moyenne nulle, écart-type 1) rend la sortie indépendante du gain du stéthoscope.
     """
     x = np.asarray(x, dtype=np.float64)
     if fs != TARGET_FS:
         g = np.gcd(int(fs), TARGET_FS)
         x = sps.resample_poly(x, TARGET_FS // g, int(fs) // g)
-    sos = sps.butter(FILTER_ORDER, BAND_HZ, btype="bandpass", fs=TARGET_FS, output="sos")
-    x = sps.sosfiltfilt(sos, x)
+    sos = bandpass_sos()
+    x = sps.sosfilt(sos, x)
     std = x.std()
     return ((x - x.mean()) / (std if std > 0 else 1.0)).astype(np.float32)
 

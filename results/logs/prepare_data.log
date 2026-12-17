@@ -1,0 +1,16 @@
+500/3240 enregistrements (9 s)
+1000/3240 enregistrements (13 s)
+1500/3240 enregistrements (18 s)
+2000/3240 enregistrements (24 s)
+2500/3240 enregistrements (30 s)
+3000/3240 enregistrements (35 s)
+Terminé en 52 s
+         size             sum          
+split    test train  val test train val
+database                               
+a          62   285   62   44   204  44
+b          73   347   70   15    75  14
+c           5    21    5    4    16   4
+d           8    39    8    4    20   4
+e         321  1499  321   27   129  27
+f          17    80   17    5    24   5
