@@ -1,0 +1,22 @@
+<section id="pipeline">
+<div class="head">
+<p class="eyebrow">Pipeline</p>
+<h2>Pas de segmentation S1/S2 : des fenêtres de 3 s</h2>
+</div>
+<div class="flow" style="margin-top:24px;">
+<div class="step rise"><h3>Signal</h3><p>1 kHz, passe-bande causal 25–400 Hz</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#4A5568"></x-shape>
+<div class="step rise d1"><h3>Fenêtres</h3><p>3 s, pas de 1,5 s</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#4A5568"></x-shape>
+<div class="step rise d1"><h3>Log-mel</h3><p>32 bandes × 184 trames</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#4A5568"></x-shape>
+<div class="step hot rise d2"><h3>DS-CNN int8</h3><p>P(anormal) par fenêtre</p></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#4A5568"></x-shape>
+<div class="step rise d3"><h3>Décision</h3><p>moyenne, puis seuil</p></div>
+</div>
+<div class="cols" style="gap:48px;">
+<p class="lead" style="font-size:28px;">La segmentation HSMM de Springer (utilisée par le vainqueur du challenge) coûterait plus que le classifieur sur un microcontrôleur.</p>
+<p class="lead" style="font-size:28px;">Filtre causal et log-mel écrits sans bibliothèque audio : les mêmes tables sont exportées telles quelles vers le C.</p>
+</div>
+<aside>Choix de conception de l'axe 1 : le coût amont se réduit à un filtre IIR et une FFT de 128 points toutes les 16 ms. Le filtre est causal, et non avant-arrière, parce que seul un filtre causal tourne en flux : entraînement et cible appliquent exactement le même filtre. La normalisation par fenêtre rend le modèle insensible au gain du capteur.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="donnees" class="with-footer">
+<div class="head">
+<p class="eyebrow">Données</p>
+<h2>PhysioNet/CinC 2016 : six bases très hétérogènes</h2>
+</div>
+<div class="stats four">
+<div class="stat"><span class="num">3 240</span><span class="lbl">enregistrements, 5 à 122 s, 2 kHz</span></div>
+<div class="stat"><span class="num">20,5 %</span><span class="lbl">d'anormaux (665), de 9 % à 77 % selon la base</span></div>
+<div class="stat"><span class="num teal">279</span><span class="lbl">de qualité « unsure », gardés comme au challenge</span></div>
+<div class="stat"><span class="num teal">106</span><span class="lbl">sujets pour 490 enregistrements dans la base b</span></div>
+</div>
+<p class="takeaway">Split 70/15/15 <b>par sujet</b>, stratifié base × label : aucun patient n'est à la fois en entraînement et en test.</p>
+<p class="source">Métrique officielle : MAcc = (Se + Sp) / 2. Test : 486 enregistrements, dont 99 anormaux.</p>
+<aside>Le test caché du challenge n'est pas public : on construit notre propre test. Un split naïf par enregistrement ferait fuiter des sujets de la base b. Le seuil de décision est choisi sur la validation, jamais sur le test.</aside>
+</section>

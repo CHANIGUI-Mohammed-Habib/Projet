@@ -1,0 +1,13 @@
+<section id="protocole">
+<div class="head">
+<p class="eyebrow">Rigueur</p>
+<h2>Un protocole pensé pour ne pas se mentir</h2>
+</div>
+<div class="cards" style="margin-top:16px;">
+<div class="card rise"><h3>Sans fuite</h3><p>Split par sujet ; seuil choisi sur la validation ; test regardé une seule fois.</p></div>
+<div class="card rise d1"><h3>Incertitude mesurée</h3><p>3 graines par modèle ; IC à 95 % par bootstrap stratifié ; AUC indépendante du seuil.</p></div>
+<div class="card rise d2"><h3>Code testé</h3><p>33 tests pytest écrits avant le code (TDD) : métriques, prétraitement, split, compression, moteur C.</p></div>
+</div>
+<p class="takeaway">Le moteur C embarqué donne <b>exactement</b> les mêmes logits que la référence Python : vérifié bit à bit à chaque exécution des tests.</p>
+<aside>Le test ne contient que 99 anormaux : un écart de 0,02 de MAcc peut être du bruit. D'où les graines multiples et les intervalles de confiance. Les décisions d'architecture sont consignées dans des ADR, et le vocabulaire dans un glossaire.</aside>
+</section>

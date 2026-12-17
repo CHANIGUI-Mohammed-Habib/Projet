@@ -1,0 +1,22 @@
+<section id="modele">
+<div class="head">
+<p class="eyebrow">Modèle léger dès la conception</p>
+<h2>Un DS-CNN 83 fois plus petit que l'enseignant</h2>
+</div>
+<div class="cards two" style="margin-top:16px;">
+<div class="card rise">
+<h3>Élève : DS-CNN</h3>
+<span class="big">3 625</span>
+<p>paramètres · 0,81 M MACs par fenêtre</p>
+<p>Conv 3×3, 4 blocs séparables (depthwise 3×3 + pointwise 1×1), moyenne globale, 1 logit. Purement séquentiel : deux tampons d'activation suffisent.</p>
+</div>
+<div class="card rise d1">
+<h3>Enseignant : CNN classique</h3>
+<span class="big teal">301 553</span>
+<p>paramètres · 75,5 M MACs par fenêtre</p>
+<p>4 étages de 2 convolutions pleines (16 à 128 canaux), max-pooling, tête dense. Sert de source pour la distillation.</p>
+</div>
+</div>
+<p class="takeaway">La structure reprend « Hello Edge » (mots-clés sur microcontrôleur), adaptée aux sons cardiaques.</p>
+<aside>Les convolutions séparables en profondeur réduisent le coût d'environ le facteur du nombre de canaux. Il n'y a ni résiduel ni attention : la RAM pic reste égale à la plus grosse paire entrée/sortie d'une couche. La largeur C et la profondeur B ont été étudiées en ablation.</aside>
+</section>
