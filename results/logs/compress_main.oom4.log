@@ -1,0 +1,396 @@
+teacher_fp32                       test MAcc 0.8746 (Se 0.788 Sp 0.961)  flash  1177.9 Ko  MACs  75.47 M
+[ok] teacher_fp32
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+teacher_int8_onnx                  test MAcc 0.8733 (Se 0.788 Sp 0.959)  flash   296.1 Ko  MACs  75.47 M
+[ok] teacher_int8_onnx
+epoch 00 loss 0.9634 val MAcc 0.8912 (Se 0.969 Sp 0.813) 190s
+epoch 01 loss 0.2917 val MAcc 0.9288 (Se 0.969 Sp 0.888) 191s
+epoch 02 loss 0.2029 val MAcc 0.9302 (Se 0.959 Sp 0.901) 193s
+teacher_lowrank_0.5                test MAcc 0.8692 (Se 0.808 Sp 0.930)  flash   682.8 Ko  MACs  43.18 M
+[ok] teacher_lowrank_0.5
+epoch 00 loss 1.1444 val MAcc 0.8745 (Se 0.949 Sp 0.800) 167s
+epoch 01 loss 0.4277 val MAcc 0.9053 (Se 0.990 Sp 0.821) 172s
+epoch 02 loss 0.3448 val MAcc 0.9084 (Se 0.929 Sp 0.888) 166s
+teacher_lowrank_0.25               test MAcc 0.8547 (Se 0.828 Sp 0.881)  flash   342.6 Ko  MACs  21.59 M
+[ok] teacher_lowrank_0.25
+epoch 00 loss 1.6465 val MAcc 0.7566 (Se 0.776 Sp 0.738) 160s
+epoch 01 loss 0.7839 val MAcc 0.8626 (Se 0.969 Sp 0.756) 160s
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 111, in main
+    lr_model, _ = train_model(lr_model, specs, parts["train"], parts["val"],
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              TrainConfig(epochs=args.teacher_finetune_epochs, lr=3e-4, patience=99,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          num_threads=args.threads))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\training.py", line 187, in train_model
+    loss = _kd_loss(model(x), t_logits, y, cfg.kd_alpha, cfg.kd_temperature, pos_weight)
+                    ~~~~~^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\models.py", line 75, in forward
+    return self.head(self.pool(self.features(x)).flatten(1)).squeeze(1)
+                               ~~~~~~~~~~~~~^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 560, in _conv_forward
+    return F.conv2d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 3014656 bytes.
+epoch 00 loss 1.6465 val MAcc 0.7566 (Se 0.776 Sp 0.738) 156s
+epoch 01 loss 0.7839 val MAcc 0.8626 (Se 0.969 Sp 0.756) 160s
+epoch 02 loss 0.5632 val MAcc 0.8717 (Se 0.969 Sp 0.774) 158s
+teacher_lowrank_0.1                test MAcc 0.8524 (Se 0.919 Sp 0.786)  flash   138.0 Ko  MACs   8.79 M
+[ok] teacher_lowrank_0.1
+student_fp32                       test MAcc 0.8640 (Se 0.808 Sp 0.920)  flash    14.2 Ko  MACs   0.81 M
+[ok] student_fp32
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 127, in main
+    keep(assess("student_int8_ptq", q.predict, specs, parts, fp8))
+         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 40, in assess
+    val = record_scores(predictor, specs, parts["val"])
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\training.py", line 103, in record_scores
+    model_or_fn(np.stack([ds[j][0].numpy() for j in range(i, min(i + 256, len(ds)))]))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 110, in predict
+    return (1.0 / (1.0 + np.exp(-self.logits(x)))).astype(np.float32)
+                                 ~~~~~~~~~~~^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 96, in logits
+    return self.logits_q(self.quantize_input(x))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 101, in logits_q
+    q = conv(q)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 71, in __call__
+    acc = np.einsum("nchwij,ocij->nohw", win, w, optimize=True)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\numpy\_core\einsumfunc.py", line 1635, in einsum
+    new_view = bmm_einsum(einsum_str, *tmp_operands, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\numpy\_core\einsumfunc.py", line 1215, in bmm_einsum
+    ab = matmul(a, b, **kwargs)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 69.0 MiB for an array with shape (24, 376832) and data type int64
+student_int8_ptq                   test MAcc 0.8640 (Se 0.808 Sp 0.920)  flash     5.2 Ko  MACs   0.81 M
+[ok] student_int8_ptq
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+student_int8_onnx                  test MAcc 0.8627 (Se 0.808 Sp 0.917)  flash     5.2 Ko  MACs   0.81 M
+[ok] student_int8_onnx
+epoch 00 loss 0.3925 val MAcc 0.9093 (Se 0.980 Sp 0.839) 28s
+epoch 01 loss 0.3220 val MAcc 0.9109 (Se 0.939 Sp 0.883) 30s
+epoch 02 loss 0.3128 val MAcc 0.9226 (Se 0.939 Sp 0.906) 28s
+epoch 03 loss 0.3057 val MAcc 0.9190 (Se 0.908 Sp 0.930) 29s
+epoch 04 loss 0.3013 val MAcc 0.9135 (Se 0.949 Sp 0.878) 29s
+epoch 05 loss 0.2990 val MAcc 0.9239 (Se 0.939 Sp 0.909) 30s
+epoch 06 loss 0.2988 val MAcc 0.9200 (Se 0.939 Sp 0.901) 30s
+epoch 07 loss 0.2908 val MAcc 0.9162 (Se 0.929 Sp 0.904) 30s
+student_lowrank_0.5                test MAcc 0.8714 (Se 0.838 Sp 0.904)  flash    13.8 Ko  MACs   0.69 M
+[ok] student_lowrank_0.5
+epoch 00 loss 1.1190 val MAcc 0.8078 (Se 0.857 Sp 0.758) 30s
+epoch 01 loss 0.6953 val MAcc 0.8835 (Se 0.959 Sp 0.808) 32s
+epoch 02 loss 0.5325 val MAcc 0.8846 (Se 0.980 Sp 0.790) 31s
+epoch 03 loss 0.4948 val MAcc 0.8835 (Se 0.959 Sp 0.808) 30s
+epoch 04 loss 0.4742 val MAcc 0.8886 (Se 0.969 Sp 0.808) 30s
+epoch 05 loss 0.4568 val MAcc 0.8873 (Se 0.969 Sp 0.805) 30s
+epoch 06 loss 0.4590 val MAcc 0.8873 (Se 0.969 Sp 0.805) 31s
+epoch 07 loss 0.4497 val MAcc 0.8860 (Se 0.969 Sp 0.803) 32s
+student_lowrank_0.25               test MAcc 0.8475 (Se 0.889 Sp 0.806)  flash     9.1 Ko  MACs   0.41 M
+[ok] student_lowrank_0.25
+epoch 00 loss 0.3343 val MAcc 0.9187 (Se 0.939 Sp 0.899) 32s
+epoch 01 loss 0.3194 val MAcc 0.9150 (Se 0.918 Sp 0.912) 32s
+epoch 02 loss 0.3109 val MAcc 0.9214 (Se 0.929 Sp 0.914) 32s
+epoch 03 loss 0.3053 val MAcc 0.9203 (Se 0.908 Sp 0.932) 31s
+epoch 04 loss 0.3045 val MAcc 0.9136 (Se 0.929 Sp 0.899) 31s
+epoch 05 loss 0.3019 val MAcc 0.9165 (Se 0.898 Sp 0.935) 31s
+epoch 06 loss 0.3082 val MAcc 0.9152 (Se 0.898 Sp 0.932) 32s
+epoch 07 loss 0.2996 val MAcc 0.9165 (Se 0.898 Sp 0.935) 34s
+student_pruned_0.3                 test MAcc 0.8753 (Se 0.838 Sp 0.912)  flash    14.2 Ko  MACs   0.81 M
+student_pruned_0.3_int8            test MAcc 0.8766 (Se 0.838 Sp 0.915)  flash     5.2 Ko  MACs   0.81 M
+[ok] student_pruned_0.3
+[ok] student_pruned_0.3_int8
+epoch 00 loss 0.4587 val MAcc 0.8968 (Se 0.929 Sp 0.865) 35s
+epoch 01 loss 0.3668 val MAcc 0.9071 (Se 0.929 Sp 0.886) 31s
+epoch 02 loss 0.3449 val MAcc 0.9201 (Se 0.929 Sp 0.912) 32s
+epoch 03 loss 0.3311 val MAcc 0.9060 (Se 0.908 Sp 0.904) 33s
+epoch 04 loss 0.3304 val MAcc 0.9112 (Se 0.908 Sp 0.914) 32s
+epoch 05 loss 0.3272 val MAcc 0.9099 (Se 0.908 Sp 0.912) 31s
+epoch 06 loss 0.3324 val MAcc 0.9138 (Se 0.908 Sp 0.919) 32s
+epoch 07 loss 0.3239 val MAcc 0.9151 (Se 0.908 Sp 0.922) 32s
+student_pruned_0.5                 test MAcc 0.8638 (Se 0.828 Sp 0.899)  flash    14.2 Ko  MACs   0.81 M
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 156, in main
+    r8 = assess(f"student_pruned_{amount}_int8", qp.predict, specs, parts, fpp8, {"sparsity": sparsity(pruned)})
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 43, in assess
+    "test": evaluate(record_scores(predictor, specs, parts["test"]), parts["test"], thr), **fp, **(extra or {})}
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\training.py", line 103, in record_scores
+    model_or_fn(np.stack([ds[j][0].numpy() for j in range(i, min(i + 32, len(ds)))]))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 110, in predict
+    return (1.0 / (1.0 + np.exp(-self.logits(x)))).astype(np.float32)
+                                 ~~~~~~~~~~~^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 96, in logits
+    return self.logits_q(self.quantize_input(x))
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 101, in logits_q
+    q = conv(q)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 71, in __call__
+    acc = np.einsum("nchwij,ocij->nohw", win, w, optimize=True)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\numpy\_core\einsumfunc.py", line 1635, in einsum
+    new_view = bmm_einsum(einsum_str, *tmp_operands, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\numpy\_core\einsumfunc.py", line 1215, in bmm_einsum
+    ab = matmul(a, b, **kwargs)
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 8.62 MiB for an array with shape (24, 47104) and data type int64
+epoch 00 loss 0.4587 val MAcc 0.8968 (Se 0.929 Sp 0.865) 28s
+epoch 01 loss 0.3668 val MAcc 0.9071 (Se 0.929 Sp 0.886) 30s
+epoch 02 loss 0.3449 val MAcc 0.9201 (Se 0.929 Sp 0.912) 31s
+epoch 03 loss 0.3311 val MAcc 0.9060 (Se 0.908 Sp 0.904) 30s
+epoch 04 loss 0.3304 val MAcc 0.9112 (Se 0.908 Sp 0.914) 31s
+epoch 05 loss 0.3272 val MAcc 0.9099 (Se 0.908 Sp 0.912) 30s
+epoch 06 loss 0.3324 val MAcc 0.9138 (Se 0.908 Sp 0.919) 31s
+epoch 07 loss 0.3239 val MAcc 0.9151 (Se 0.908 Sp 0.922) 31s
+student_pruned_0.5                 test MAcc 0.8638 (Se 0.828 Sp 0.899)  flash    14.2 Ko  MACs   0.81 M
+student_pruned_0.5_int8            test MAcc 0.8626 (Se 0.818 Sp 0.907)  flash     5.2 Ko  MACs   0.81 M
+[ok] student_pruned_0.5
+[ok] student_pruned_0.5_int8
+epoch 00 loss 0.9053 val MAcc 0.8731 (Se 0.959 Sp 0.787) 32s
+epoch 01 loss 0.5534 val MAcc 0.8834 (Se 0.969 Sp 0.797) 32s
+epoch 02 loss 0.4683 val MAcc 0.8873 (Se 0.969 Sp 0.805) 31s
+epoch 03 loss 0.4342 val MAcc 0.8912 (Se 0.969 Sp 0.813) 32s
+epoch 04 loss 0.4217 val MAcc 0.8912 (Se 0.969 Sp 0.813) 31s
+epoch 05 loss 0.4134 val MAcc 0.8886 (Se 0.969 Sp 0.808) 31s
+epoch 06 loss 0.4177 val MAcc 0.8873 (Se 0.969 Sp 0.805) 30s
+epoch 07 loss 0.4154 val MAcc 0.8886 (Se 0.969 Sp 0.808) 32s
+student_pruned_0.7                 test MAcc 0.8666 (Se 0.919 Sp 0.814)  flash    14.2 Ko  MACs   0.81 M
+student_pruned_0.7_int8            test MAcc 0.8690 (Se 0.929 Sp 0.809)  flash     5.2 Ko  MACs   0.81 M
+[ok] student_pruned_0.7
+[ok] student_pruned_0.7_int8
+epoch 00 loss 3.0325 val MAcc 0.8509 (Se 0.969 Sp 0.732) 31s
+epoch 01 loss 1.1110 val MAcc 0.8562 (Se 0.959 Sp 0.753) 30s
+epoch 02 loss 0.6970 val MAcc 0.8640 (Se 0.959 Sp 0.769) 32s
+epoch 03 loss 0.6133 val MAcc 0.8587 (Se 0.969 Sp 0.748) 31s
+epoch 04 loss 0.5977 val MAcc 0.8613 (Se 0.969 Sp 0.753) 31s
+epoch 05 loss 0.5835 val MAcc 0.8577 (Se 0.939 Sp 0.777) 32s
+epoch 06 loss 0.5761 val MAcc 0.8629 (Se 0.939 Sp 0.787) 31s
+epoch 07 loss 0.5700 val MAcc 0.8590 (Se 0.939 Sp 0.779) 31s
+student_pruned_0.8                 test MAcc 0.8524 (Se 0.919 Sp 0.786)  flash    14.2 Ko  MACs   0.81 M
+C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py:164: RuntimeWarning: invalid value encountered in cast
+  bq = np.round(conv.bias.numpy() / (s_in * s_w)).astype(np.int32)
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 153, in main
+    qp = quantize_dscnn(pruned, calib)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 166, in quantize_dscnn
+    mult = [quantize_multiplier(s_in * sw / s_out) for sw in s_w]
+            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 35, in quantize_multiplier
+    raise ValueError(f"Multiplicateur de requantification hors plage : {m}")
+ValueError: Multiplicateur de requantification hors plage : 9.811072113206678e-15
+epoch 00 loss 3.0325 val MAcc 0.8509 (Se 0.969 Sp 0.732) 30s
+epoch 01 loss 1.1110 val MAcc 0.8562 (Se 0.959 Sp 0.753) 31s
+epoch 02 loss 0.6970 val MAcc 0.8640 (Se 0.959 Sp 0.769) 33s
+epoch 03 loss 0.6133 val MAcc 0.8587 (Se 0.969 Sp 0.748) 31s
+epoch 04 loss 0.5977 val MAcc 0.8613 (Se 0.969 Sp 0.753) 31s
+epoch 05 loss 0.5835 val MAcc 0.8577 (Se 0.939 Sp 0.777) 30s
+epoch 06 loss 0.5761 val MAcc 0.8629 (Se 0.939 Sp 0.787) 31s
+epoch 07 loss 0.5700 val MAcc 0.8590 (Se 0.939 Sp 0.779) 31s
+student_pruned_0.8                 test MAcc 0.8524 (Se 0.919 Sp 0.786)  flash    14.2 Ko  MACs   0.81 M
+C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py:164: RuntimeWarning: invalid value encountered in cast
+  bq = np.round(conv.bias.numpy() / (s_in * s_w)).astype(np.int32)
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 153, in main
+    qp = quantize_dscnn(pruned, calib)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 166, in quantize_dscnn
+    mult = [quantize_multiplier(s_in * sw / s_out) for sw in s_w]
+            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 35, in quantize_multiplier
+    raise ValueError(f"Multiplicateur de requantification hors plage : {m}")
+ValueError: Multiplicateur de requantification hors plage : 9.811072113206678e-15
+epoch 00 loss 3.0325 val MAcc 0.8509 (Se 0.969 Sp 0.732) 37s
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 148, in main
+    pruned, _ = train_model(pruned, specs, parts["train"], parts["val"],
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            TrainConfig(epochs=args.finetune_epochs, lr=5e-4, patience=99, num_threads=args.threads))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\training.py", line 187, in train_model
+    loss = _kd_loss(model(x), t_logits, y, cfg.kd_alpha, cfg.kd_temperature, pos_weight)
+                    ~~~~~^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\models.py", line 55, in forward
+    x = self.blocks(self.stem(x))
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1894, in _call_impl
+    return inner()
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1842, in inner
+    result = forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 560, in _conv_forward
+    return F.conv2d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 12058624 bytes.
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 124, in main
+    q = quantize_dscnn(student, calib)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\utils\_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\int8_engine.py", line 151, in quantize_dscnn
+    folded(x)
+    ~~~~~~^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\models.py", line 55, in forward
+    x = self.blocks(self.stem(x))
+                    ~~~~~~~~~^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1894, in _call_impl
+    return inner()
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1842, in inner
+    result = forward_call(*args, **kwargs)
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\nn\modules\conv.py", line 560, in _conv_forward
+    return F.conv2d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 96468992 bytes.
+epoch 00 loss 3.0325 val MAcc 0.8509 (Se 0.969 Sp 0.732) 27s
+epoch 01 loss 1.1110 val MAcc 0.8562 (Se 0.959 Sp 0.753) 29s
+epoch 02 loss 0.6970 val MAcc 0.8640 (Se 0.959 Sp 0.769) 30s
+epoch 03 loss 0.6133 val MAcc 0.8587 (Se 0.969 Sp 0.748) 31s
+epoch 04 loss 0.5977 val MAcc 0.8613 (Se 0.969 Sp 0.753) 31s
+epoch 05 loss 0.5835 val MAcc 0.8577 (Se 0.939 Sp 0.777) 30s
+epoch 06 loss 0.5761 val MAcc 0.8629 (Se 0.939 Sp 0.787) 31s
+epoch 07 loss 0.5700 val MAcc 0.8590 (Se 0.939 Sp 0.779) 31s
+student_pruned_0.8                 test MAcc 0.8524 (Se 0.919 Sp 0.786)  flash    14.2 Ko  MACs   0.81 M
+student_pruned_0.8_int8            test MAcc 0.8524 (Se 0.919 Sp 0.786)  flash     5.2 Ko  MACs   0.81 M
+[ok] student_pruned_0.8
+[ok] student_pruned_0.8_int8
+epoch 00 loss 5.5100 val MAcc 0.6970 (Se 0.755 Sp 0.639) 31s
+epoch 01 loss 3.7036 val MAcc 0.7026 (Se 0.857 Sp 0.548) 40s
+epoch 02 loss 1.1011 val MAcc 0.6919 (Se 0.888 Sp 0.496) 34s
+epoch 03 loss 1.0093 val MAcc 0.7097 (Se 0.786 Sp 0.634) 31s
+epoch 04 loss 1.0038 val MAcc 0.7115 (Se 0.878 Sp 0.545) 33s
+epoch 05 loss 0.9985 val MAcc 0.7191 (Se 0.898 Sp 0.540) 32s
+epoch 06 loss 0.9891 val MAcc 0.7178 (Se 0.898 Sp 0.538) 32s
+epoch 07 loss 0.9862 val MAcc 0.7178 (Se 0.898 Sp 0.538) 31s
+student_pruned_0.9                 test MAcc 0.7180 (Se 0.919 Sp 0.517)  flash    14.2 Ko  MACs   0.81 M
+student_pruned_0.9_int8            test MAcc 0.5000 (Se 0.000 Sp 1.000)  flash     5.2 Ko  MACs   0.81 M
+[ok] student_pruned_0.9
+[ok] student_pruned_0.9_int8
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 173, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 163, in main
+    exe = build_host_binary(art / "c", opt="-O2")
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\embedded.py", line 53, in build_host_binary
+    raise RuntimeError(f"Échec de compilation :\n{res.stderr}")
+RuntimeError: Échec de compilation :
+

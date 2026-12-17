@@ -1,0 +1,17 @@
+<section id="elagage">
+<div class="head">
+<p class="eyebrow">Compression · élagage et faible rang</p>
+<h2>L'élagage tient jusqu'à 70 %, puis le réseau s'effondre</h2>
+</div>
+<div class="cols wide-left" style="gap:56px;align-items:center;">
+<img class="figure rise" src="/_blob/418dd2d8a595c1104386556ced858793" alt="MAcc test selon le taux d'élagage : plateau à 0,86-0,88 jusqu'à 70 %, 0,85 à 80 %, chute à 0,72 en fp32 et 0,50 en int8 à 90 %" style="width:100%;height:560px;">
+<ul class="list">
+<li><b>0 à 70 %</b> : aucune perte (0,869 en int8 à 70 %)</li>
+<li><b>80 %</b> : première baisse (0,852)</li>
+<li><b>90 %</b> : effondrement (0,718 ; 0,500 en int8)</li>
+<li><b>Faible rang</b> sur l'élève : presque rien à gagner, ses couches sont déjà séparables</li>
+</ul>
+</div>
+<p class="takeaway">Concevoir petit bat compresser gros : l'élève int8 de <b>5,2 Ko</b> fait mieux que l'enseignant factorisé de 138 Ko.</p>
+<aside>Élagage global par magnitude L1, puis 8 époques de réapprentissage. Élagué à 70 % et quantifié, l'élève tient en 2,3 Ko avec un stockage creux, soit plus de 500 fois moins que l'enseignant fp32. À 80 % d'élagage, des canaux entiers deviennent nuls : un bug du moteur int8 a dû être corrigé pour eux, avec un test ajouté. À 90 %, il ne reste que 558 poids : le réseau ne prédit plus qu'une classe.</aside>
+</section>

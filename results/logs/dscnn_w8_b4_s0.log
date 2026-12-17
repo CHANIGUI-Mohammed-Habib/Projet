@@ -1,0 +1,32 @@
+dscnn_w8_b4_s0 : 769 paramètres, config {'epochs': 40, 'batch_size': 64, 'lr': 0.003, 'weight_decay': 0.001, 'patience': 10, 'freq_mask': 4, 'kd_alpha': 0.0, 'kd_temperature': 4.0, 'seed': 0, 'num_threads': 4}
+epoch 00 loss 1.0561 val MAcc 0.7550 (Se 0.949 Sp 0.561) 20s
+epoch 01 loss 0.9601 val MAcc 0.8339 (Se 0.990 Sp 0.678) 18s
+epoch 02 loss 0.7644 val MAcc 0.8536 (Se 0.959 Sp 0.748) 19s
+epoch 03 loss 0.6059 val MAcc 0.8782 (Se 0.969 Sp 0.787) 19s
+epoch 04 loss 0.5395 val MAcc 0.8861 (Se 0.959 Sp 0.813) 19s
+epoch 05 loss 0.4969 val MAcc 0.8797 (Se 0.949 Sp 0.810) 19s
+epoch 06 loss 0.4805 val MAcc 0.8861 (Se 0.959 Sp 0.813) 19s
+epoch 07 loss 0.4791 val MAcc 0.8847 (Se 0.969 Sp 0.800) 18s
+epoch 08 loss 0.4647 val MAcc 0.8884 (Se 0.990 Sp 0.787) 19s
+epoch 09 loss 0.4521 val MAcc 0.8860 (Se 0.969 Sp 0.803) 19s
+epoch 10 loss 0.4474 val MAcc 0.8925 (Se 0.969 Sp 0.816) 21s
+epoch 11 loss 0.4382 val MAcc 0.8924 (Se 0.980 Sp 0.805) 21s
+epoch 12 loss 0.4361 val MAcc 0.8990 (Se 0.969 Sp 0.829) 19s
+epoch 13 loss 0.4301 val MAcc 0.8871 (Se 0.990 Sp 0.784) 19s
+epoch 14 loss 0.4254 val MAcc 0.8924 (Se 0.980 Sp 0.805) 19s
+epoch 15 loss 0.4207 val MAcc 0.8833 (Se 0.980 Sp 0.787) 19s
+epoch 16 loss 0.4083 val MAcc 0.8820 (Se 0.980 Sp 0.784) 19s
+epoch 17 loss 0.4133 val MAcc 0.8784 (Se 0.949 Sp 0.808) 19s
+epoch 18 loss 0.4035 val MAcc 0.9002 (Se 0.980 Sp 0.821) 20s
+epoch 19 loss 0.4047 val MAcc 0.8965 (Se 0.959 Sp 0.834) 21s
+epoch 20 loss 0.3995 val MAcc 0.9002 (Se 0.980 Sp 0.821) 20s
+epoch 21 loss 0.4012 val MAcc 0.8964 (Se 0.969 Sp 0.823) 19s
+epoch 22 loss 0.4032 val MAcc 0.8936 (Se 0.990 Sp 0.797) 19s
+epoch 23 loss 0.3972 val MAcc 0.8993 (Se 0.939 Sp 0.860) 19s
+epoch 24 loss 0.3949 val MAcc 0.8938 (Se 0.969 Sp 0.818) 19s
+epoch 25 loss 0.3931 val MAcc 0.8968 (Se 0.929 Sp 0.865) 18s
+epoch 26 loss 0.3924 val MAcc 0.8898 (Se 0.980 Sp 0.800) 19s
+epoch 27 loss 0.3889 val MAcc 0.8952 (Se 0.959 Sp 0.831) 18s
+epoch 28 loss 0.3856 val MAcc 0.8979 (Se 0.949 Sp 0.847) 18s
+arrêt précoce à l'époque 28
+TEST dscnn_w8_b4_s0: MAcc 0.8703 Se 0.9293 Sp 0.8114 (bonne qualité : 0.8878) en 559s

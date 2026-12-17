@@ -14,9 +14,12 @@
 <x-shape kind="arrow-right" class="arrow" style="background:#4A5568"></x-shape>
 <div class="step rise d3"><h3>Décision</h3><p>moyenne, puis seuil</p></div>
 </div>
-<div class="cols" style="gap:48px;">
-<p class="lead" style="font-size:28px;">La segmentation HSMM de Springer (utilisée par le vainqueur du challenge) coûterait plus que le classifieur sur un microcontrôleur.</p>
-<p class="lead" style="font-size:28px;">Filtre causal et log-mel écrits sans bibliothèque audio : les mêmes tables sont exportées telles quelles vers le C.</p>
+<div class="cols wide-left" style="gap:48px;align-items:center;">
+<img class="figure" src="/_blob/9baf10213ba628254ea91f37e39ae58c" alt="Fenêtre de 3 s d'un enregistrement normal et d'un anormal, et leurs log-mel 32×184" style="width:100%;height:440px;">
+<div style="display:flex;flex-direction:column;gap:28px;">
+<p class="lead" style="font-size:28px;">La segmentation HSMM du vainqueur du challenge coûterait plus que le classifieur sur un microcontrôleur.</p>
+<p class="lead" style="font-size:28px;">Filtre et log-mel écrits sans bibliothèque audio : les mêmes tables partent telles quelles vers le C.</p>
+</div>
 </div>
 <aside>Choix de conception de l'axe 1 : le coût amont se réduit à un filtre IIR et une FFT de 128 points toutes les 16 ms. Le filtre est causal, et non avant-arrière, parce que seul un filtre causal tourne en flux : entraînement et cible appliquent exactement le même filtre. La normalisation par fenêtre rend le modèle insensible au gain du capteur.</aside>
 </section>

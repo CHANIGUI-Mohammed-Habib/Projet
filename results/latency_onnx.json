@@ -1,0 +1,18 @@
+[
+  {
+    "Variante": "Enseignant fp32",
+    "ONNX RT 1 c\u0153ur (ms/fen\u00eatre)": "1.263"
+  },
+  {
+    "Variante": "Enseignant int8 (ONNX RT)",
+    "ONNX RT 1 c\u0153ur (ms/fen\u00eatre)": "1.169"
+  },
+  {
+    "Variante": "\u00c9l\u00e8ve fp32",
+    "ONNX RT 1 c\u0153ur (ms/fen\u00eatre)": "0.062"
+  },
+  {
+    "Variante": "\u00c9l\u00e8ve int8 (ONNX RT)",
+    "ONNX RT 1 c\u0153ur (ms/fen\u00eatre)": "0.196"
+  }
+]

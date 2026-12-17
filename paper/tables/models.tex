@@ -8,8 +8,11 @@
 \toprule
 Modèle & Params & Flash fp32 & MACs & MAcc test & Se & Sp & MAcc (qualité) \\
 \midrule
-Caract. manuelles + rég. logistique & -- & 1 Ko* & -- & 0.843 & 0.909 & 0.778 & 0.850 \\
-Caract. manuelles + forêt aléatoire & -- & 7965 Ko* & -- & 0.851 & 0.949 & 0.752 & 0.872 \\
+Caract. manuelles + rég. logistique & -- & 1 Ko* & -- & 0{,}843 & 0{,}909 & 0{,}778 & 0{,}850 \\
+Caract. manuelles + forêt aléatoire & -- & 7965 Ko* & -- & 0{,}851 & 0{,}949 & 0{,}752 & 0{,}872 \\
+Enseignant CNN (fp32) & 301 553 & 1177{,}9 Ko & 75{,}47 M & 0{,}875 & 0{,}788 & 0{,}961 & 0{,}893 \\
+DS-CNN $C{=}24,B{=}4$ (fp32) [3 graines] & 3 625 & 14{,}2 Ko & 0{,}81 M & 0{,}866 $\pm$ 0{,}023 & 0{,}818 $\pm$ 0{,}056 & 0{,}914 $\pm$ 0{,}010 & 0{,}889 $\pm$ 0{,}024 \\
+DS-CNN + distillation (fp32) [3 graines] & 3 625 & 14{,}2 Ko & 0{,}81 M & 0{,}866 $\pm$ 0{,}020 & 0{,}832 $\pm$ 0{,}047 & 0{,}901 $\pm$ 0{,}026 & 0{,}891 $\pm$ 0{,}025 \\
 \bottomrule
 \end{tabular}
 \end{table*}

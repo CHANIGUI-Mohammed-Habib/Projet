@@ -24,3 +24,15 @@ epoch 21 loss 0.2844 val MAcc 0.8989 (Se 0.980 Sp 0.818) 50s
 epoch 22 loss 0.2840 val MAcc 0.9081 (Se 0.969 Sp 0.847) 46s
 epoch 23 loss 0.2803 val MAcc 0.9006 (Se 0.929 Sp 0.873) 43s
 epoch 24 loss 0.2745 val MAcc 0.9135 (Se 0.949 Sp 0.878) 38s
+epoch 25 loss 0.2679 val MAcc 0.9093 (Se 0.980 Sp 0.839) 38s
+epoch 26 loss 0.2681 val MAcc 0.9027 (Se 0.990 Sp 0.816) 34s
+epoch 27 loss 0.2655 val MAcc 0.9045 (Se 0.929 Sp 0.881) 35s
+epoch 28 loss 0.2588 val MAcc 0.9096 (Se 0.949 Sp 0.870) 35s
+epoch 29 loss 0.2584 val MAcc 0.9058 (Se 0.929 Sp 0.883) 34s
+epoch 30 loss 0.2572 val MAcc 0.9054 (Se 0.980 Sp 0.831) 34s
+epoch 31 loss 0.2512 val MAcc 0.9045 (Se 0.929 Sp 0.881) 34s
+epoch 32 loss 0.2486 val MAcc 0.9042 (Se 0.969 Sp 0.839) 34s
+epoch 33 loss 0.2474 val MAcc 0.9042 (Se 0.969 Sp 0.839) 33s
+epoch 34 loss 0.2473 val MAcc 0.9068 (Se 0.969 Sp 0.844) 34s
+arrêt précoce à l'époque 34
+TEST dscnn_w24_b4_s1: MAcc 0.8903 Se 0.8788 Sp 0.9018 (bonne qualité : 0.9119) en 1297s

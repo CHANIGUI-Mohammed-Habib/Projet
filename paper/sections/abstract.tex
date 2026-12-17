@@ -1,0 +1,7 @@
+\begin{abstract}
+Nous étudions la détection d'anomalies cardiaques sur phonocardiogramme (PCG) avec un modèle exécutable sur microcontrôleur. Sur les \num{3240} enregistrements du PhysioNet/CinC Challenge 2016, découpés par sujet en apprentissage, validation et test, un pipeline sans segmentation (filtre causal, log-mel à \SI{1}{\kilo\hertz}, fenêtres de \SI{3}{\second}) alimente un DS-CNN de \num{3625} paramètres. Il obtient un MAcc de test de \num{0,866}$\pm$\num{0,023} sur trois graines, contre \num{0,875} pour un CNN enseignant 83 fois plus gros et \num{0,851} pour une forêt aléatoire sur caractéristiques manuelles. Nous mesurons ensuite l'effet de la distillation, de la quantification int8 entière, de l'élagage et de la factorisation à faible rang. La quantification ne coûte rien et ramène le modèle à \SI{5,2}{\kilo\byte}. L'élagage est sans perte jusqu'à \SI{70}{\percent} puis s'effondre au-delà de \SI{80}{\percent}. La distillation et la factorisation n'apportent rien à cette échelle. Un moteur C99 sans allocation dynamique, vérifié bit à bit, exécute la chaîne complète avec \SI{14,2}{\kilo\byte} de Flash et \SI{43,1}{\kilo\byte} de RAM. Une analyse par base montre enfin que le score global repose largement sur une base facile, ce qui limite la portée de toute comparaison sur ce jeu de données.
+\end{abstract}
+
+\begin{IEEEkeywords}
+phonocardiogramme, PhysioNet 2016, TinyML, quantification int8, élagage, distillation, microcontrôleur
+\end{IEEEkeywords}

@@ -1,0 +1,19 @@
+<section id="etat-art">
+<div class="head">
+<p class="eyebrow">Positionnement</p>
+<h2>Proche du podium du challenge, avec 15 à 100 fois moins de paramètres</h2>
+</div>
+<table class="data">
+<thead><tr><th>Méthode</th><th>Principe</th><th class="n">Paramètres</th><th class="n">MAcc</th><th>Évaluation</th></tr></thead>
+<tbody>
+<tr><td>Potes et al. 2016 (1<sup>er</sup>)</td><td>AdaBoost 124 caract. + CNN sur cycles segmentés</td><td class="n">~10<sup>5</sup>+</td><td class="n">0,860</td><td>test caché</td></tr>
+<tr><td>Zabihi et al. 2016 (2<sup>e</sup>)</td><td>Ensemble de 20 réseaux, 18 caract.</td><td class="n">ensemble</td><td class="n">0,859</td><td>test caché</td></tr>
+<tr><td>Kay &amp; Agarwal 2017 (3<sup>e</sup>)</td><td>Réseau dense DropConnect</td><td class="n">~10<sup>5</sup></td><td class="n">0,852</td><td>test caché</td></tr>
+<tr><td>Rubin et al. 2017</td><td>CNN 2D sur MFCC</td><td class="n">~10<sup>5</sup></td><td class="n">0,84</td><td>test caché</td></tr>
+<tr><td>LEPCNet 2024</td><td>CNN léger pour objets portés</td><td class="n">52 670</td><td class="n">acc. 0,931</td><td>split propre</td></tr>
+<tr class="hl"><td>Ce travail : DS-CNN int8</td><td>Log-mel, sans segmentation, moteur C</td><td class="n">3 625</td><td class="n">0,864</td><td>split propre, par sujet</td></tr>
+</tbody>
+</table>
+<p class="takeaway">Les chiffres ne sont pas strictement comparables : le test caché du challenge n'est pas public.</p>
+<aside>Les trois premiers du challenge sont évalués sur le test caché, qui contient des bases absentes de l'entraînement. Il est plus difficile que notre split. LEPCNet rapporte une accuracy, pas un MAcc. Notre apport n'est pas de battre le podium : c'est d'atteindre ce niveau de précision avec quelques kilo-octets, en mesurant la mémoire réelle de toute la chaîne, prétraitement compris.</aside>
+</section>

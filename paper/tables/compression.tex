@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Compression : empreinte et MAcc test. Flash creuse (bitmap) pour les modèles élagués ; RAM act. = plus grande paire de tenseurs entrée/sortie.}
+\label{tab:compression}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Variante & Params non nuls & Flash & RAM act. & MACs (M) & MAcc test & $\Delta$ vs élève & Se & Sp \\
+\midrule
+Enseignant fp32 & 301553 & 1178 Ko & 736{,}0 Ko & 75{,}47 & 0{,}875 &  & 0{,}788 & 0{,}961 \\
+Enseignant int8 (ONNX RT) & 301553 & 296 Ko & 184{,}0 Ko & 75{,}47 & 0{,}873 &  & 0{,}788 & 0{,}959 \\
+Enseignant faible rang $\rho$=0{,}5 & 174789 & 683 Ko & 552{,}0 Ko & 43{,}18 & 0{,}869 &  & 0{,}808 & 0{,}930 \\
+Enseignant faible rang $\rho$=0{,}25 & 87699 & 343 Ko & 460{,}0 Ko & 21{,}59 & 0{,}855 &  & 0{,}828 & 0{,}881 \\
+Enseignant faible rang $\rho$=0{,}1 & 35338 & 138 Ko & 414{,}0 Ko & 8{,}79 & 0{,}852 &  & 0{,}919 & 0{,}786 \\
+Élève fp32 & 3625 & 14{,}16 Ko & 172{,}5 Ko & 0{,}81 & 0{,}864 & +0{,}000 & 0{,}808 & 0{,}920 \\
+Élève int8 entier (moteur C) & 3625 & 5{,}24 Ko & 43{,}1 Ko & 0{,}81 & 0{,}864 & +0{,}000 & 0{,}808 & 0{,}920 \\
+Élève int8 (ONNX RT) & 3625 & 5{,}24 Ko & 43{,}1 Ko & 0{,}81 & 0{,}863 & -0{,}001 & 0{,}808 & 0{,}917 \\
+Élève faible rang $\rho$=0{,}5 & 3541 & 13{,}83 Ko & 172{,}5 Ko & 0{,}69 & 0{,}871 & +0{,}007 & 0{,}838 & 0{,}904 \\
+Élève faible rang $\rho$=0{,}25 & 2323 & 9{,}07 Ko & 172{,}5 Ko & 0{,}41 & 0{,}848 & -0{,}016 & 0{,}889 & 0{,}806 \\
+Élève élagué 30 \% & 2603 & 10{,}58 Ko & 172{,}5 Ko & 0{,}81 & 0{,}875 & +0{,}011 & 0{,}838 & 0{,}912 \\
+Élève élagué 30 \% + int8 & 2603 & 3{,}59 Ko & 43{,}1 Ko & 0{,}81 & 0{,}877 & +0{,}013 & 0{,}838 & 0{,}915 \\
+Élève élagué 50 \% & 1921 & 7{,}92 Ko & 172{,}5 Ko & 0{,}81 & 0{,}864 & -0{,}000 & 0{,}828 & 0{,}899 \\
+Élève élagué 50 \% + int8 & 1921 & 2{,}93 Ko & 43{,}1 Ko & 0{,}81 & 0{,}863 & -0{,}001 & 0{,}818 & 0{,}907 \\
+Élève élagué 70 \% & 1239 & 5{,}26 Ko & 172{,}5 Ko & 0{,}81 & 0{,}867 & +0{,}003 & 0{,}919 & 0{,}814 \\
+Élève élagué 70 \% + int8 & 1239 & 2{,}26 Ko & 43{,}1 Ko & 0{,}81 & 0{,}869 & +0{,}005 & 0{,}929 & 0{,}809 \\
+Élève élagué 80 \% & 899 & 3{,}93 Ko & 172{,}5 Ko & 0{,}81 & 0{,}852 & -0{,}012 & 0{,}919 & 0{,}786 \\
+Élève élagué 80 \% + int8 & 899 & 1{,}93 Ko & 43{,}1 Ko & 0{,}81 & 0{,}852 & -0{,}012 & 0{,}919 & 0{,}786 \\
+Élève élagué 90 \% & 558 & 2{,}60 Ko & 172{,}5 Ko & 0{,}81 & 0{,}718 & -0{,}146 & 0{,}919 & 0{,}517 \\
+Élève élagué 90 \% + int8 & 558 & 1{,}60 Ko & 43{,}1 Ko & 0{,}81 & 0{,}500 & -0{,}364 & 0{,}000 & 1{,}000 \\
+\bottomrule
+\end{tabular}
+\end{table*}

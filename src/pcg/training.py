@@ -84,7 +84,7 @@ class TrainConfig:
 
 
 @torch.no_grad()
-def predict_windows(model: nn.Module, ds: WindowDataset, batch_size: int = 256) -> np.ndarray:
+def predict_windows(model: nn.Module, ds: WindowDataset, batch_size: int = 64) -> np.ndarray:
     model.eval()
     out = np.empty(len(ds), dtype=np.float32)
     for x, _, idx, _ in DataLoader(ds, batch_size=batch_size):
@@ -98,8 +98,11 @@ def record_scores(model_or_fn, specs, records: pd.DataFrame) -> pd.Series:
     if isinstance(model_or_fn, nn.Module):
         probs = predict_windows(model_or_fn, ds)
     else:
-        xs = np.stack([ds[i][0].numpy() for i in range(len(ds))])
-        probs = np.concatenate([model_or_fn(xs[i : i + 256]) for i in range(0, len(xs), 256)])
+        # Lots construits à la volée : la RAM reste bornée quel que soit le nombre de fenêtres.
+        probs = np.concatenate([
+            model_or_fn(np.stack([ds[j][0].numpy() for j in range(i, min(i + 32, len(ds)))]))
+            for i in range(0, len(ds), 32)
+        ])
     rec = aggregate_by_record(probs, [it[0] for it in ds.items])
     return pd.Series(rec).reindex(records["record_id"])
 

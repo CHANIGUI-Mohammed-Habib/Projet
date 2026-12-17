@@ -84,46 +84,66 @@ def main() -> None:
     specs = load_logmel("data/processed/logmel.npz")
     parts = {s: index[index["split"] == s].reset_index(drop=True) for s in ("train", "val", "test")}
     calib = calibration_windows(specs, parts["train"])
-    results = []
+    # Reprise : chaque variante est sauvegardée dès qu'elle est évaluée (machine à mémoire contrainte).
+    partial = out / f"{args.name}.partial.json"
+    results = json.loads(partial.read_text(encoding="utf-8")) if partial.exists() else []
+    done = {r["variant"] for r in results}
+
+    def keep(r):
+        results[:] = [x for x in results if x["variant"] != r["variant"]] + [r]
+        partial.write_text(json.dumps(results, indent=2), encoding="utf-8")
+        print(f"[ok] {r['variant']}", flush=True)
 
     # ---------- Enseignant : modèle « gros » de référence et factorisation à faible rang ----------
     teacher = load_checkpoint(args.teacher)
     fpt = footprint(fold_batchnorm(teacher), INPUT, 32)
     p = export_onnx(fold_batchnorm(teacher), art / "teacher_fp32.onnx")
-    results.append(assess("teacher_fp32", teacher, specs, parts, fpt, {"onnx_ms_1thread": onnx_latency_ms(p, 50)}))
-    p8 = quantize_onnx_int8(p, art / "teacher_int8.onnx", calib[:128])
-    results.append(assess("teacher_int8_onnx", onnx_predictor(p8, threads=args.threads), specs, parts,
-                          footprint(fold_batchnorm(teacher), INPUT, 8), {"onnx_ms_1thread": onnx_latency_ms(p8, 50)}))
+    if "teacher_fp32" not in done:
+        keep(assess("teacher_fp32", teacher, specs, parts, fpt, {"onnx_ms_1thread": onnx_latency_ms(p, 50)}))
+    if "teacher_int8_onnx" not in done:
+        p8 = quantize_onnx_int8(p, art / "teacher_int8.onnx", calib[:128])
+        keep(assess("teacher_int8_onnx", onnx_predictor(p8, threads=args.threads), specs, parts,
+                    footprint(fold_batchnorm(teacher), INPUT, 8), {"onnx_ms_1thread": onnx_latency_ms(p8, 50)}))
     for ratio in (0.5, 0.25, 0.1):
+        if f"teacher_lowrank_{ratio}" in done:
+            continue
         lr_model = low_rank_factorize(fold_batchnorm(teacher), ratio)
         lr_model, _ = train_model(lr_model, specs, parts["train"], parts["val"],
                                   TrainConfig(epochs=args.teacher_finetune_epochs, lr=3e-4, patience=99,
                                               num_threads=args.threads))
-        results.append(assess(f"teacher_lowrank_{ratio}", lr_model, specs, parts, footprint(lr_model, INPUT, 32)))
+        keep(assess(f"teacher_lowrank_{ratio}", lr_model, specs, parts, footprint(lr_model, INPUT, 32)))
 
     # ---------- Élève : float, quantification, élagage, combinaisons ----------
     student = load_checkpoint(args.student)
     folded = fold_batchnorm(student)
     fps = footprint(folded, INPUT, 32)
     p = export_onnx(folded, art / "student_fp32.onnx")
-    results.append(assess("student_fp32", student, specs, parts, fps, {"onnx_ms_1thread": onnx_latency_ms(p)}))
+    if "student_fp32" not in done:
+        keep(assess("student_fp32", student, specs, parts, fps, {"onnx_ms_1thread": onnx_latency_ms(p)}))
 
     q = quantize_dscnn(student, calib)
     fp8 = {**footprint(folded, INPUT, 8), "flash_bytes": q.flash_bytes(), "peak_activation_bytes": q.peak_ram_bytes()}
-    results.append(assess("student_int8_ptq", q.predict, specs, parts, fp8))
+    if "student_int8_ptq" not in done:
+        keep(assess("student_int8_ptq", q.predict, specs, parts, fp8))
+    thr = next(r["threshold"] for r in results if r["variant"] == "student_int8_ptq")
     with open(art / "student_int8.pkl", "wb") as f:  # utilisé par scripts/demo.py
-        pickle.dump({"model": q, "threshold": results[-1]["threshold"]}, f)
-    p8 = quantize_onnx_int8(p, art / "student_int8.onnx", calib)
-    results.append(assess("student_int8_onnx", onnx_predictor(p8, threads=args.threads), specs, parts, fp8,
-                          {"onnx_ms_1thread": onnx_latency_ms(p8)}))
+        pickle.dump({"model": q, "threshold": thr}, f)
+    if "student_int8_onnx" not in done:
+        p8 = quantize_onnx_int8(p, art / "student_int8.onnx", calib)
+        keep(assess("student_int8_onnx", onnx_predictor(p8, threads=args.threads), specs, parts, fp8,
+                    {"onnx_ms_1thread": onnx_latency_ms(p8)}))
 
     for ratio in (0.5, 0.25):
+        if f"student_lowrank_{ratio}" in done:
+            continue
         lr_model = low_rank_factorize(folded, ratio)
         lr_model, _ = train_model(lr_model, specs, parts["train"], parts["val"],
                                   TrainConfig(epochs=args.finetune_epochs, lr=5e-4, patience=99, num_threads=args.threads))
-        results.append(assess(f"student_lowrank_{ratio}", lr_model, specs, parts, footprint(lr_model, INPUT, 32)))
+        keep(assess(f"student_lowrank_{ratio}", lr_model, specs, parts, footprint(lr_model, INPUT, 32)))
 
     for amount in [float(a) for a in args.prune.split(",")]:
+        if f"student_pruned_{amount}_int8" in done:
+            continue
         pruned = prune_global(copy.deepcopy(student), amount)
         pruned, _ = train_model(pruned, specs, parts["train"], parts["val"],
                                 TrainConfig(epochs=args.finetune_epochs, lr=5e-4, patience=99, num_threads=args.threads))
@@ -134,7 +154,8 @@ def main() -> None:
         fpp8 = footprint(fold_batchnorm(pruned), INPUT, 8)
         fpp8 = {**fpp8, "flash_bytes": qp.flash_bytes(), "peak_activation_bytes": qp.peak_ram_bytes()}
         r8 = assess(f"student_pruned_{amount}_int8", qp.predict, specs, parts, fpp8, {"sparsity": sparsity(pruned)})
-        results += [r32, r8]
+        keep(r32)
+        keep(r8)
 
     # ---------- Artefacts embarqués du modèle retenu (élève int8 PTQ) ----------
     export_embedded(q, art / "c")

@@ -1,0 +1,18 @@
+<section id="resultats">
+<div class="head">
+<p class="eyebrow">Précision</p>
+<h2>83 fois plus petit, presque aussi précis que l'enseignant</h2>
+</div>
+<table class="data">
+<thead><tr><th>Modèle (test, seuil fixé sur la validation)</th><th class="n">Paramètres</th><th class="n">MAcc</th><th class="n">IC 95 %</th><th class="n">Se</th><th class="n">Sp</th></tr></thead>
+<tbody>
+<tr><td>Caract. manuelles + régression logistique</td><td class="n">–</td><td class="n">0,843</td><td class="n">–</td><td class="n">0,909</td><td class="n">0,778</td></tr>
+<tr><td>Caract. manuelles + forêt aléatoire (7,8 Mo)</td><td class="n">–</td><td class="n">0,851</td><td class="n">–</td><td class="n">0,949</td><td class="n">0,752</td></tr>
+<tr><td>Enseignant CNN</td><td class="n">301 553</td><td class="n">0,875</td><td class="n">0,831 – 0,914</td><td class="n">0,788</td><td class="n">0,961</td></tr>
+<tr class="hl"><td>DS-CNN, moyenne sur 3 graines</td><td class="n">3 625</td><td class="n">0,866 ± 0,023</td><td class="n">≈ ± 0,04</td><td class="n">0,818</td><td class="n">0,914</td></tr>
+<tr><td>DS-CNN + distillation, 3 graines</td><td class="n">3 625</td><td class="n">0,866 ± 0,020</td><td class="n">≈ ± 0,04</td><td class="n">0,832</td><td class="n">0,901</td></tr>
+</tbody>
+</table>
+<p class="takeaway">L'écart avec l'enseignant (0,009) est plus petit que le bruit entre graines. <b>La distillation n'apporte rien.</b></p>
+<aside>Toutes les AUC des modèles profonds sont entre 0,956 et 0,969. Les intervalles de confiance bootstrap se recouvrent largement. En ablation, la largeur de 8 à 48 canaux et la profondeur de 2 à 6 blocs changent le MAcc de test de moins que la dispersion entre graines : le modèle de 697 paramètres obtient déjà 0,870. L'enseignant n'ayant presque rien de plus à transmettre, la distillation ne change pas la moyenne.</aside>
+</section>

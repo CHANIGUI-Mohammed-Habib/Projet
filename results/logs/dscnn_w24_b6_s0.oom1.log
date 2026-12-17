@@ -1,0 +1,50 @@
+dscnn_w24_b6_s0 : 5617 paramètres, config {'epochs': 40, 'batch_size': 64, 'lr': 0.003, 'weight_decay': 0.001, 'patience': 10, 'freq_mask': 4, 'kd_alpha': 0.0, 'kd_temperature': 4.0, 'seed': 0, 'num_threads': 4}
+epoch 00 loss 1.0428 val MAcc 0.8314 (Se 0.969 Sp 0.694) 33s
+epoch 01 loss 0.7436 val MAcc 0.8434 (Se 0.939 Sp 0.748) 33s
+epoch 02 loss 0.5530 val MAcc 0.8625 (Se 0.980 Sp 0.745) 34s
+epoch 03 loss 0.4783 val MAcc 0.8734 (Se 0.929 Sp 0.818) 35s
+epoch 04 loss 0.4312 val MAcc 0.8835 (Se 0.959 Sp 0.808) 34s
+epoch 05 loss 0.3970 val MAcc 0.8786 (Se 0.929 Sp 0.829) 35s
+epoch 06 loss 0.3845 val MAcc 0.9005 (Se 0.949 Sp 0.852) 35s
+epoch 07 loss 0.3767 val MAcc 0.9265 (Se 0.939 Sp 0.914) 33s
+epoch 08 loss 0.3611 val MAcc 0.9030 (Se 0.959 Sp 0.847) 34s
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\train.py", line 102, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\train.py", line 79, in main
+    model, info = train_model(model, specs, parts["train"], parts["val"], cfg, teacher=teacher,
+                  ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              log=lambda s: print(s, flush=True), teacher_cache=cache)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\training.py", line 186, in train_model
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\_tensor.py", line 647, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self,
+        ^^^^^
+    ...<4 lines>...
+        disallow_implicit_grad_accumulation=disallow_implicit_grad_accumulation,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\autograd\__init__.py", line 406, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<6 lines>...
+        disallow_implicit_grad_accumulation=disallow_implicit_grad_accumulation,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\torch\autograd\graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+RuntimeError: [enforce fail at alloc_cpu.cpp:117] data. DefaultCPUAllocator: not enough memory: you tried to allocate 9043968 bytes.

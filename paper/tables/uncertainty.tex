@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{AUC et intervalle de confiance à 95 \% (bootstrap stratifié, 2000 tirages) du MAcc test.}
+\label{tab:uncertainty}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Modèle & AUC test & MAcc test & IC 95 \% \\
+\midrule
+DS-CNN + KD, graine 0 & 0{,}959 & 0{,}848 & [0{,}805 ; 0{,}888] \\
+DS-CNN + KD, graine 1 & 0{,}956 & 0{,}865 & [0{,}826 ; 0{,}902] \\
+DS-CNN + KD, graine 2 & 0{,}966 & 0{,}887 & [0{,}850 ; 0{,}921] \\
+DS-CNN, graine 0 & 0{,}958 & 0{,}844 & [0{,}797 ; 0{,}887] \\
+DS-CNN, graine 1 & 0{,}964 & 0{,}890 & [0{,}855 ; 0{,}923] \\
+DS-CNN, graine 2 & 0{,}959 & 0{,}864 & [0{,}822 ; 0{,}902] \\
+Enseignant, graine 0 & 0{,}969 & 0{,}875 & [0{,}831 ; 0{,}914] \\
+int8 déployé (moteur C) & 0{,}959 & 0{,}864 & [0{,}823 ; 0{,}902] \\
+\bottomrule
+\end{tabular}
+\end{table}

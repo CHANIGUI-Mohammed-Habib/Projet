@@ -1,0 +1,23 @@
+teacher_fp32                       test MAcc 0.8746 (Se 0.788 Sp 0.961)  flash  1177.9 Ko  MACs  75.47 M
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+Traceback (most recent call last):
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 152, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 95, in main
+    results.append(assess("teacher_int8_onnx", onnx_predictor(p8, threads=args.threads), specs, parts,
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          footprint(fold_batchnorm(teacher), INPUT, 8), {"onnx_ms_1thread": onnx_latency_ms(p8, 50)}))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\scripts\compress.py", line 43, in assess
+    "test": evaluate(record_scores(predictor, specs, parts["test"]), parts["test"], thr), **fp, **(extra or {})}
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\src\pcg\training.py", line 101, in record_scores
+    xs = np.stack([ds[i][0].numpy() for i in range(len(ds))])
+  File "C:\Users\MCHANIGUI\Documents\Universite\PCG-Anomalies-Cardiaques\.venv\Lib\site-packages\numpy\_core\shape_base.py", line 465, in stack
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           dtype=dtype, casting=casting)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 151. MiB for an array with shape (6712, 1, 32, 184) and data type float32

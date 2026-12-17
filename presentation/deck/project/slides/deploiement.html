@@ -1,0 +1,19 @@
+<section id="deploiement">
+<div class="head">
+<p class="eyebrow">Déploiement</p>
+<h2>Toute la chaîne tient dans 14 Ko de Flash et 43 Ko de RAM</h2>
+</div>
+<div class="stats four" style="margin-top:24px;">
+<div class="stat rise"><span class="num">14,2 Ko</span><span class="lbl">de Flash : 5,2 Ko de poids et 9,0 Ko de tables (filtre, Hann, Mel, FFT)</span></div>
+<div class="stat rise d1"><span class="num">43,1 Ko</span><span class="lbl">de RAM : une arène statique, aucune allocation dynamique</span></div>
+<div class="stat rise d2"><span class="num teal">2,1 ms</span><span class="lbl">par fenêtre de 3 s sur un cœur de PC, chaîne C complète</span></div>
+<div class="stat rise d3"><span class="num teal">≈ 20 ms</span><span class="lbl">estimés sur Cortex-M4 à 80 MHz : moins de 2 % du temps processeur</span></div>
+</div>
+<div class="cols" style="gap:40px;margin-top:8px;">
+<div class="card rise d1"><h3>Démo en direct (enregistrements du test)</h3>
+<p style="font-family:Consolas,monospace;font-size:24px;color:#14202C;">python scripts/demo.py a0022.wav<br>→ score 0,983 : <b style="color:#D9481F;">ANORMAL</b>, orienter vers un cardiologue</p>
+<p style="font-family:Consolas,monospace;font-size:24px;color:#14202C;">python scripts/demo.py a0007.wav<br>→ score 0,670 (seuil 0,713) : <b style="color:#1C7C6E;">NORMAL</b></p></div>
+<p class="takeaway" style="align-self:center;">Le moteur C99 donne <b>exactement</b> les mêmes logits que la référence Python : vérifié bit à bit par les tests.</p>
+</div>
+<aside>Le moteur C implémente filtre biquad, trames, FFT radix-2, banc Mel, quantification et réseau entier. Les tests vérifient l'égalité bit à bit des logits avec la référence Python. Sans carte physique, la latence microcontrôleur est une estimation à partir des MACs, à environ deux cycles par MAC comme avec CMSIS-NN. Pour la démo, on lance le script sur deux enregistrements du test, jamais vus à l'entraînement : il affiche la probabilité de chaque fenêtre de 3 s, puis la décision. Le score est la moyenne des fenêtres, comparée au seuil choisi sur la validation.</aside>
+</section>

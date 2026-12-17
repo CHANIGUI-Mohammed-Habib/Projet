@@ -1,0 +1,536 @@
+[
+  {
+    "variant": "teacher_fp32",
+    "threshold": 0.7303362651483009,
+    "val": {
+      "se": 0.9489795918367347,
+      "sp": 0.9142857142857143,
+      "macc": 0.9316326530612244,
+      "macc_good_quality": 0.9412977867203219,
+      "threshold": 0.7303362651483009,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.7878787878787878,
+      "sp": 0.9612403100775194,
+      "macc": 0.8745595489781537,
+      "macc_good_quality": 0.8934001159569671,
+      "threshold": 0.7303362651483009,
+      "n_records": 486
+    },
+    "params": 301553,
+    "nonzero_params": 301553,
+    "flash_bytes": 1206212,
+    "sparse_flash_bytes": 1243838,
+    "macs": 75468864,
+    "peak_activation_bytes": 753664,
+    "onnx_ms_1thread": 1.2632660000235774
+  },
+  {
+    "variant": "teacher_int8_onnx",
+    "threshold": 0.7181372973381689,
+    "val": {
+      "se": 0.9489795918367347,
+      "sp": 0.9116883116883117,
+      "macc": 0.9303339517625232,
+      "macc_good_quality": 0.9398893360160966,
+      "threshold": 0.7181372973381689,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.7878787878787878,
+      "sp": 0.958656330749354,
+      "macc": 0.8732675593140709,
+      "macc_good_quality": 0.8920150744057205,
+      "threshold": 0.7181372973381689,
+      "n_records": 486
+    },
+    "params": 301553,
+    "nonzero_params": 301553,
+    "flash_bytes": 303188,
+    "sparse_flash_bytes": 340814,
+    "macs": 75468864,
+    "peak_activation_bytes": 188416,
+    "onnx_ms_1thread": 1.1688139999751002
+  },
+  {
+    "variant": "teacher_lowrank_0.5",
+    "threshold": 0.6549999375234951,
+    "val": {
+      "se": 0.9591836734693877,
+      "sp": 0.9012987012987013,
+      "macc": 0.9302411873840445,
+      "macc_good_quality": 0.9311200536552648,
+      "threshold": 0.6549999375234951,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8080808080808081,
+      "sp": 0.9302325581395349,
+      "macc": 0.8691566831101715,
+      "macc_good_quality": 0.8881337370353669,
+      "threshold": 0.6549999375234951,
+      "n_records": 486
+    },
+    "params": 174789,
+    "nonzero_params": 174789,
+    "flash_bytes": 699156,
+    "sparse_flash_bytes": 720936,
+    "macs": 43177024,
+    "peak_activation_bytes": 565248
+  },
+  {
+    "variant": "teacher_lowrank_0.25",
+    "threshold": 0.7526757645241001,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.8883116883116883,
+      "macc": 0.9084415584415584,
+      "macc_good_quality": 0.9178068410462776,
+      "threshold": 0.7526757645241001,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8282828282828283,
+      "sp": 0.8811369509043928,
+      "macc": 0.8547098895936105,
+      "macc_good_quality": 0.8629292018295432,
+      "threshold": 0.7526757645241001,
+      "n_records": 486
+    },
+    "params": 87699,
+    "nonzero_params": 87699,
+    "flash_bytes": 350796,
+    "sparse_flash_bytes": 361690,
+    "macs": 21588544,
+    "peak_activation_bytes": 471040
+  },
+  {
+    "variant": "teacher_lowrank_0.1",
+    "threshold": 0.678231805562973,
+    "val": {
+      "se": 0.9693877551020408,
+      "sp": 0.7740259740259741,
+      "macc": 0.8717068645640074,
+      "macc_good_quality": 0.8807344064386318,
+      "threshold": 0.678231805562973,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.9191919191919192,
+      "sp": 0.7855297157622739,
+      "macc": 0.8523608174770966,
+      "macc_good_quality": 0.8579205050570122,
+      "threshold": 0.678231805562973,
+      "n_records": 486
+    },
+    "params": 35338,
+    "nonzero_params": 35338,
+    "flash_bytes": 141352,
+    "sparse_flash_bytes": 145701,
+    "macs": 8786112,
+    "peak_activation_bytes": 423936
+  },
+  {
+    "variant": "student_fp32",
+    "threshold": 0.7053674317219041,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.9168831168831169,
+      "macc": 0.9227272727272727,
+      "macc_good_quality": 0.9217136150234742,
+      "threshold": 0.7053674317219041,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8080808080808081,
+      "sp": 0.9198966408268734,
+      "macc": 0.8639887244538407,
+      "macc_good_quality": 0.8895187785866134,
+      "threshold": 0.7053674317219041,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 3625,
+    "flash_bytes": 14500,
+    "sparse_flash_bytes": 14926,
+    "macs": 812184,
+    "peak_activation_bytes": 176640,
+    "onnx_ms_1thread": 0.06192549997649621
+  },
+  {
+    "variant": "student_int8_ptq",
+    "threshold": 0.7126021547750994,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.9246753246753247,
+      "macc": 0.9266233766233767,
+      "macc_good_quality": 0.9245305164319249,
+      "threshold": 0.7126021547750994,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8080808080808081,
+      "sp": 0.9198966408268734,
+      "macc": 0.8639887244538407,
+      "macc_good_quality": 0.8881337370353669,
+      "threshold": 0.7126021547750994,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 3625,
+    "flash_bytes": 5368,
+    "sparse_flash_bytes": 4702,
+    "macs": 812184,
+    "peak_activation_bytes": 44160
+  },
+  {
+    "variant": "student_int8_onnx",
+    "threshold": 0.7093924907120792,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.9194805194805195,
+      "macc": 0.924025974025974,
+      "macc_good_quality": 0.9231220657276995,
+      "threshold": 0.7093924907120792,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8080808080808081,
+      "sp": 0.917312661498708,
+      "macc": 0.8626967347897581,
+      "macc_good_quality": 0.8853636539328738,
+      "threshold": 0.7093924907120792,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 3625,
+    "flash_bytes": 5368,
+    "sparse_flash_bytes": 4702,
+    "macs": 812184,
+    "peak_activation_bytes": 44160,
+    "onnx_ms_1thread": 0.1956909999717027
+  },
+  {
+    "variant": "student_lowrank_0.5",
+    "threshold": 0.7228875979781151,
+    "val": {
+      "se": 0.9387755102040817,
+      "sp": 0.9090909090909091,
+      "macc": 0.9239332096474954,
+      "macc_good_quality": 0.9220321931589537,
+      "threshold": 0.7228875979781151,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8383838383838383,
+      "sp": 0.9043927648578811,
+      "macc": 0.8713883016208597,
+      "macc_good_quality": 0.897265348193004,
+      "threshold": 0.7228875979781151,
+      "n_records": 486
+    },
+    "params": 3541,
+    "nonzero_params": 3541,
+    "flash_bytes": 14164,
+    "sparse_flash_bytes": 14579,
+    "macs": 688536,
+    "peak_activation_bytes": 176640
+  },
+  {
+    "variant": "student_lowrank_0.25",
+    "threshold": 0.6569040864468382,
+    "val": {
+      "se": 0.9693877551020408,
+      "sp": 0.8077922077922078,
+      "macc": 0.8885899814471243,
+      "macc_good_quality": 0.8962273641851106,
+      "threshold": 0.6569040864468382,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8888888888888888,
+      "sp": 0.8062015503875969,
+      "macc": 0.8475452196382429,
+      "macc_good_quality": 0.8676157959157379,
+      "threshold": 0.6569040864468382,
+      "n_records": 486
+    },
+    "params": 2323,
+    "nonzero_params": 2323,
+    "flash_bytes": 9292,
+    "sparse_flash_bytes": 9555,
+    "macs": 411672,
+    "peak_activation_bytes": 176640
+  },
+  {
+    "variant": "student_pruned_0.3",
+    "threshold": 0.7048286169090054,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.9142857142857143,
+      "macc": 0.9214285714285715,
+      "macc_good_quality": 0.9217136150234742,
+      "threshold": 0.7048286169090054,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8383838383838383,
+      "sp": 0.9121447028423773,
+      "macc": 0.8752642706131077,
+      "macc_good_quality": 0.8958803066417573,
+      "threshold": 0.7048286169090054,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 2603,
+    "flash_bytes": 14500,
+    "sparse_flash_bytes": 10838,
+    "macs": 812184,
+    "peak_activation_bytes": 176640,
+    "sparsity": 0.29988262910798125
+  },
+  {
+    "variant": "student_pruned_0.3_int8",
+    "threshold": 0.7116765677928925,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.9090909090909091,
+      "macc": 0.9188311688311688,
+      "macc_good_quality": 0.9188967136150235,
+      "threshold": 0.7116765677928925,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8383838383838383,
+      "sp": 0.9147286821705426,
+      "macc": 0.8765562602771905,
+      "macc_good_quality": 0.897265348193004,
+      "threshold": 0.7116765677928925,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 2603,
+    "flash_bytes": 5368,
+    "sparse_flash_bytes": 3680,
+    "macs": 812184,
+    "peak_activation_bytes": 44160,
+    "sparsity": 0.29988262910798125
+  },
+  {
+    "variant": "student_pruned_0.5",
+    "threshold": 0.7385077327489853,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.9116883116883117,
+      "macc": 0.9201298701298701,
+      "macc_good_quality": 0.9188967136150235,
+      "threshold": 0.7385077327489853,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8282828282828283,
+      "sp": 0.8992248062015504,
+      "macc": 0.8637538172421894,
+      "macc_good_quality": 0.8814823165625201,
+      "threshold": 0.7385077327489853,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 1921,
+    "flash_bytes": 14500,
+    "sparse_flash_bytes": 8110,
+    "macs": 812184,
+    "peak_activation_bytes": 176640,
+    "sparsity": 0.5
+  },
+  {
+    "variant": "student_pruned_0.5_int8",
+    "threshold": 0.744260435077277,
+    "val": {
+      "se": 0.9285714285714286,
+      "sp": 0.9194805194805195,
+      "macc": 0.924025974025974,
+      "macc_good_quality": 0.9231220657276995,
+      "threshold": 0.744260435077277,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.8181818181818182,
+      "sp": 0.9069767441860465,
+      "macc": 0.8625792811839323,
+      "macc_good_quality": 0.8856374412162598,
+      "threshold": 0.744260435077277,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 1921,
+    "flash_bytes": 5368,
+    "sparse_flash_bytes": 2998,
+    "macs": 812184,
+    "peak_activation_bytes": 44160,
+    "sparsity": 0.5
+  },
+  {
+    "variant": "student_pruned_0.7",
+    "threshold": 0.6070091526087065,
+    "val": {
+      "se": 0.9693877551020408,
+      "sp": 0.812987012987013,
+      "macc": 0.8911873840445269,
+      "macc_good_quality": 0.8990442655935613,
+      "threshold": 0.6070091526087065,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.9191919191919192,
+      "sp": 0.813953488372093,
+      "macc": 0.8665727037820061,
+      "macc_good_quality": 0.8703858790182311,
+      "threshold": 0.6070091526087065,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 1239,
+    "flash_bytes": 14500,
+    "sparse_flash_bytes": 5382,
+    "macs": 812184,
+    "peak_activation_bytes": 176640,
+    "sparsity": 0.7001173708920188
+  },
+  {
+    "variant": "student_pruned_0.7_int8",
+    "threshold": 0.598225976739611,
+    "val": {
+      "se": 0.9693877551020408,
+      "sp": 0.8103896103896104,
+      "macc": 0.8898886827458257,
+      "macc_good_quality": 0.897635814889336,
+      "threshold": 0.598225976739611,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.9292929292929293,
+      "sp": 0.8087855297157622,
+      "macc": 0.8690392295043458,
+      "macc_good_quality": 0.87342974940411,
+      "threshold": 0.598225976739611,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 1239,
+    "flash_bytes": 5368,
+    "sparse_flash_bytes": 2316,
+    "macs": 812184,
+    "peak_activation_bytes": 44160,
+    "sparsity": 0.7001173708920188
+  },
+  {
+    "variant": "student_pruned_0.8",
+    "threshold": 0.5727168001855414,
+    "val": {
+      "se": 0.9591836734693877,
+      "sp": 0.7688311688311689,
+      "macc": 0.8640074211502783,
+      "macc_good_quality": 0.8793259557344064,
+      "threshold": 0.5727168001855414,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.9191919191919192,
+      "sp": 0.7855297157622739,
+      "macc": 0.8523608174770966,
+      "macc_good_quality": 0.8593055466082586,
+      "threshold": 0.5727168001855414,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 899,
+    "flash_bytes": 14500,
+    "sparse_flash_bytes": 4022,
+    "macs": 812184,
+    "peak_activation_bytes": 176640,
+    "sparsity": 0.7998826291079812
+  },
+  {
+    "variant": "student_pruned_0.8_int8",
+    "threshold": 0.586063489317894,
+    "val": {
+      "se": 0.9489795918367347,
+      "sp": 0.7662337662337663,
+      "macc": 0.8576066790352506,
+      "macc_good_quality": 0.8733735747820255,
+      "threshold": 0.586063489317894,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.9191919191919192,
+      "sp": 0.7855297157622739,
+      "macc": 0.8523608174770966,
+      "macc_good_quality": 0.8593055466082586,
+      "threshold": 0.586063489317894,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 899,
+    "flash_bytes": 5368,
+    "sparse_flash_bytes": 1976,
+    "macs": 812184,
+    "peak_activation_bytes": 44160,
+    "sparsity": 0.7998826291079812
+  },
+  {
+    "variant": "student_pruned_0.9",
+    "threshold": 0.39770645667593196,
+    "val": {
+      "se": 0.8979591836734694,
+      "sp": 0.5402597402597402,
+      "macc": 0.7191094619666047,
+      "macc_good_quality": 0.7168511066398391,
+      "threshold": 0.39770645667593196,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.9191919191919192,
+      "sp": 0.5167958656330749,
+      "macc": 0.7179938924124971,
+      "macc_good_quality": 0.7235714745860979,
+      "threshold": 0.39770645667593196,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 558,
+    "flash_bytes": 14500,
+    "sparse_flash_bytes": 2658,
+    "macs": 812184,
+    "peak_activation_bytes": 176640,
+    "sparsity": 0.8999413145539906
+  },
+  {
+    "variant": "student_pruned_0.9_int8",
+    "threshold": 0.9783883700834045,
+    "val": {
+      "se": 0.0,
+      "sp": 1.0,
+      "macc": 0.5,
+      "macc_good_quality": 0.5,
+      "threshold": 0.9783883700834045,
+      "n_records": 483
+    },
+    "test": {
+      "se": 0.0,
+      "sp": 1.0,
+      "macc": 0.5,
+      "macc_good_quality": 0.5,
+      "threshold": 0.9783883700834045,
+      "n_records": 486
+    },
+    "params": 3625,
+    "nonzero_params": 558,
+    "flash_bytes": 5368,
+    "sparse_flash_bytes": 1635,
+    "macs": 812184,
+    "peak_activation_bytes": 44160,
+    "sparsity": 0.8999413145539906
+  }
+]

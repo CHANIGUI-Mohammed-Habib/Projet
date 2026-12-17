@@ -148,7 +148,8 @@ def quantize_dscnn(model: nn.Module, calibration: np.ndarray) -> QuantizedDSCNN:
         def hook(m, inp, out, i=i):
             maxima[i] = max(maxima[i], float(torch.relu(out).max()))
         handles.append(conv.register_forward_hook(hook))
-    folded(x)
+    for i in range(0, len(x), 64):  # par morceaux : RAM bornée quelle que soit la taille de calibration
+        folded(x[i : i + 64])
     for h in handles:
         h.remove()
 
@@ -159,10 +160,13 @@ def quantize_dscnn(model: nn.Module, calibration: np.ndarray) -> QuantizedDSCNN:
     qconvs, s_in, zp_in = [], in_scale, in_zp
     for conv, amax in zip(convs, maxima):
         w = conv.weight.numpy().astype(np.float64)
-        s_w = np.maximum(np.abs(w).reshape(len(w), -1).max(axis=1), 1e-12) / 127.0
-        wq = np.clip(np.round(w / s_w.reshape(-1, 1, 1, 1)), -127, 127).astype(np.int8)
-        bq = np.round(conv.bias.numpy() / (s_in * s_w)).astype(np.int32)
         s_out = max(amax, 1e-8) / 255.0
+        s_w = np.abs(w).reshape(len(w), -1).max(axis=1) / 127.0
+        # Canal vidé par l'élagage (ou quasi nul) : ses poids quantifiés valent 0 quelle que soit l'échelle,
+        # on la borne donc pour garder le multiplicateur s_in*s_w/s_out dans la plage virgule fixe.
+        s_w = np.maximum(s_w, s_out / s_in * 2.0**-20)
+        wq = np.clip(np.round(w / s_w.reshape(-1, 1, 1, 1)), -127, 127).astype(np.int8)
+        bq = np.clip(np.round(conv.bias.numpy() / (s_in * s_w)), -(2**30), 2**30).astype(np.int32)
         mult = [quantize_multiplier(s_in * sw / s_out) for sw in s_w]
         qconvs.append(QConv(weight=wq, bias=bq, m0=np.array([m for m, _ in mult], dtype=np.int32),
                             shift=np.array([r for _, r in mult], dtype=np.int8), stride=tuple(conv.stride),

@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import pickle
+import re
 from pathlib import Path
 
 import matplotlib
@@ -34,6 +35,16 @@ plt.rcParams.update({
 })
 
 
+def pretty_run(name: str) -> str:
+    """dscnn_w24_b4_kd_s1 -> « DS-CNN + KD, graine 1 » ; teacher_s0 -> « Enseignant, graine 0 »."""
+    import re as _re
+    m = _re.match(r"(teacher|dscnn_w\d+_b\d+)(_kd)?_s(\d+)$", name)
+    if not m:
+        return name
+    base = "Enseignant" if m[1] == "teacher" else "DS-CNN"
+    return f"{base}{' + KD' if m[2] else ''}, graine {m[3]}"
+
+
 def load_runs() -> dict[str, dict]:
     return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS.glob("*.json"))}
 
@@ -54,6 +65,7 @@ def seeds(runs, prefix):
 def to_latex(df: pd.DataFrame, path: Path, caption: str, label: str, colfmt: str | None = None, wide=False) -> None:
     body = df.to_latex(index=False, escape=False, column_format=colfmt or "l" + "r" * (len(df.columns) - 1))
     body = body.replace("±", r"$\pm$").replace("%", r"\%")
+    body = re.sub(r"(\d)\.(\d)", r"\1{,}\2", body)  # virgule décimale française
     env = "table*" if wide else "table"
     tex = (f"\\begin{{{env}}}[t]\n\\centering\n\\caption{{{caption}}}\n\\label{{{label}}}\n\\footnotesize\n"
            f"\\setlength{{\\tabcolsep}}{{3pt}}\n{body}\\end{{{env}}}\n")
@@ -98,7 +110,7 @@ def table_ablation(runs) -> pd.DataFrame:
         if k.startswith("dscnn_w") and k.endswith("_s0"):
             kw = r["model_kwargs"]
             rows.append({"$C$": kw["width"], "$B$": kw["n_blocks"], "KD": "oui" if r["kd_alpha"] > 0 else "non",
-                         "Params": r["footprint_fp32"]["params"], "MACs (M)": round(r["footprint_fp32"]["macs"] / 1e6, 2),
+                         "Params": r["footprint_fp32"]["params"], "MACs (M)": f"{r['footprint_fp32']['macs'] / 1e6:.2f}",
                          "MAcc val": fmt(r["val"]["macc"]), "MAcc test": fmt(r["test"]["macc"])})
     if not rows:
         return pd.DataFrame()
@@ -184,7 +196,7 @@ def table_uncertainty(runs, bundle_path: Path | None) -> pd.DataFrame:
     for name, sc, thr in rows:
         pred = (sc >= thr).astype(int)
         lo, hi = bootstrap_macc_ci(y, pred, n_boot=2000, seed=0)
-        out.append({"Modèle": name, "AUC test": fmt(roc_auc_score(y, sc)),
+        out.append({"Modèle": pretty_run(name), "AUC test": fmt(roc_auc_score(y, sc)),
                     "MAcc test": fmt(challenge_scores(y, pred)["macc"]), "IC 95 %": f"[{lo:.3f} ; {hi:.3f}]"})
     return pd.DataFrame(out)
 
@@ -192,7 +204,7 @@ def table_uncertainty(runs, bundle_path: Path | None) -> pd.DataFrame:
 # ---------------------------------------------------------------------------------------------------------------
 
 def fig_pareto(comp, runs):
-    fig, ax = plt.subplots(figsize=(3.4, 2.4))
+    fig, ax = plt.subplots(figsize=(3.4, 2.5))
     groups = {"Enseignant (CNN)": ([], BLUE, "s"), "Élève DS-CNN": ([], ORANGE, "o"), "Caract. manuelles": ([], AQUA, "D")}
     for c in comp:
         sparse = c.get("sparsity", 0) > 0
@@ -202,18 +214,31 @@ def fig_pareto(comp, runs):
     for k in ("classical_logreg", "classical_random_forest"):
         if k in runs:
             groups["Caract. manuelles"][0].append((runs[k]["model_bytes_pickle"] / 1024, runs[k]["test"]["macc"], k))
+    y_min = 0.80  # les variantes effondrées (élagage 90 %) sont signalées en bas du cadre
     for name, (pts, color, marker) in groups.items():
-        if pts:
-            x, y, _ = zip(*pts)
+        inside = [p for p in pts if p[1] >= y_min]
+        if inside:
+            x, y, _ = zip(*inside)
             ax.scatter(x, y, s=22, color=color, marker=marker, label=name, edgecolor="white", linewidth=0.8, zorder=3)
+        for x, y, v in pts:
+            if y < y_min:
+                ax.scatter([x], [y_min + 0.003], s=22, color=color, marker="v", edgecolor="white", linewidth=0.8, zorder=3)
+    labels = {"teacher_fp32": ("Enseignant fp32", (0, 6), "center"),
+              "student_int8_ptq": ("Élève int8 (moteur C)", (0, -13), "center"),
+              "classical_random_forest": ("Forêt aléatoire", (-6, -11), "right")}
     for pts, _, _ in groups.values():
         for x, y, v in pts:
-            if v in ("teacher_fp32", "student_fp32", "student_int8_ptq", "classical_random_forest"):
-                ax.annotate(variant_name(v).replace("$", "") if v in NAMES else "forêt aléatoire", (x, y),
-                            textcoords="offset points", xytext=(4, 4), fontsize=6.5, color=INK)
-    ax.axhline(0.8602, color=INK2, lw=0.8, ls="--")
-    ax.text(1.0, 0.8602, " Potes et al. 2016 (test caché)", fontsize=6.5, color=INK2, va="bottom")
+            if v in labels:
+                txt, off, ha = labels[v]
+                ax.annotate(txt, (x, y), textcoords="offset points", xytext=off, ha=ha, fontsize=6.5, color=INK)
+    ax.axhline(0.8602, color=INK2, lw=0.8, ls="--", zorder=1)
+    ax.text(22, 0.8612, "Potes et al. 2016 (test caché)", fontsize=6, color=INK2, va="bottom", ha="left")
+    collapsed = sorted((c["test"]["macc"] for c in comp if c["test"]["macc"] < y_min), reverse=True)
+    if collapsed:
+        txt = " / ".join(f"{v:.2f}".replace(".", ",") for v in collapsed)
+        ax.text(1.05, y_min + 0.008, f"élagage 90 % : MAcc {txt}", fontsize=6, color=INK2)
     ax.set_xscale("log")
+    ax.set_ylim(y_min - 0.002, 0.895)
     ax.set(xlabel="Taille du modèle en mémoire (Ko, échelle log)", ylabel="MAcc test")
     ax.legend(fontsize=6.5, loc="lower right")
     save(fig, "pareto_flash_macc")
@@ -235,17 +260,25 @@ def fig_pruning(comp):
     save(fig, "pruning_curve")
 
 
-def fig_width(abl):
+def fig_width(abl, runs):
     d = abl[(abl["KD"] == "non") & (abl["$B$"] == 4)].sort_values("Params")
     if d.empty:
         return
     fig, ax = plt.subplots(figsize=(3.4, 2.2))
-    ax.plot(d["Params"], d["MAcc test"].astype(float), color=BLUE, lw=2, marker="o", ms=4, mec="white", mew=0.8)
+    ax.plot(d["Params"], d["MAcc test"].astype(float), color=BLUE, lw=2, marker="o", ms=4, mec="white", mew=0.8,
+            label="graine 0")
+    ref = [r["test"]["macc"] for r in seeds(runs, "dscnn_w24_b4")]
+    p24 = d.loc[d["$C$"] == 24, "Params"]
+    if len(ref) > 1 and len(p24):
+        ax.errorbar([p24.iloc[0]], [np.mean(ref)], yerr=[np.std(ref, ddof=1)], color=ORANGE, marker="D", ms=4,
+                    capsize=3, lw=1.2, label=f"C=24, {len(ref)} graines (moy. ± é.-t.)", zorder=4)
     for _, r in d.iterrows():
-        ax.annotate(f"C={r['$C$']}", (r["Params"], float(r["MAcc test"])), textcoords="offset points", xytext=(0, 6),
+        ax.annotate(f"C={r['$C$']}", (r["Params"], float(r["MAcc test"])), textcoords="offset points", xytext=(0, -11),
                     ha="center", fontsize=6.5, color=INK)
     ax.set_xscale("log")
+    ax.set_ylim(0.82, 0.91)
     ax.set(xlabel="Paramètres (échelle log)", ylabel="MAcc test")
+    ax.legend(fontsize=6.5, loc="upper left")
     save(fig, "width_sweep")
 
 
@@ -313,7 +346,7 @@ def main() -> None:
         md += ["## Ablation largeur / profondeur (graine 0)\n", abl.to_markdown(index=False), "\n"]
         to_latex(abl, TAB / "ablation.tex", "Effet de la largeur $C$ et de la profondeur $B$ du DS-CNN (graine 0).",
                  "tab:ablation")
-        fig_width(abl)
+        fig_width(abl, runs)
 
     comp_path = Path("results/compression") / f"{args.compression}.json"
     if comp_path.exists():

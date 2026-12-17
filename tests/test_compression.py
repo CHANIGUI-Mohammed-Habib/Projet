@@ -132,3 +132,17 @@ def test_integer_only_engine_tracks_the_float_model(x):
     # au moins 2x plus petit que les poids float32 (BN fusionnées).
     fp32_bytes = footprint(fold_batchnorm(model), (1, 32, 184), weight_bits=32)["flash_bytes"]
     assert q.flash_bytes() < 0.5 * fp32_bytes
+
+
+def test_integer_engine_handles_a_channel_emptied_by_pruning(x):
+    # Un élagage fort peut annuler tous les poids d'un canal : la quantification doit rester valide
+    # et le canal mort ne produire que son biais, comme le modèle flottant.
+    model = _trained_like(DSCNN(width=16, n_blocks=3))
+    with torch.no_grad():
+        model.blocks[1][1][0].weight[3].zero_()  # pointwise du 2e bloc, canal 3
+    torch.manual_seed(7)
+    calib = torch.randn(64, 1, 32, 184).numpy()
+    q = quantize_dscnn(model, calib)
+    data = torch.randn(32, 1, 32, 184)
+    p_float = torch.sigmoid(model(data)).detach().numpy()
+    assert np.abs(p_float - q.predict(data.numpy())).mean() < 0.03

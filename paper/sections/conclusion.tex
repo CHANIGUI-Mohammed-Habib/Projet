@@ -1,0 +1,7 @@
+\section{Conclusion}
+
+Nous avons montré qu'un détecteur d'anomalies cardiaques sur PCG peut tenir dans quelques kilo-octets sans perte de précision mesurable par rapport à un modèle cent fois plus gros. Un DS-CNN de \num{3625} paramètres, quantifié en int8 entier, atteint un MAcc de \num{0,864} sur un test séparé par sujet, du même ordre que l'enseignant (\num{0,875}) et que les meilleures méthodes du challenge 2016, pour \SI{5,2}{\kilo\byte} de poids. La chaîne complète, prétraitement compris, demande \SI{14,2}{\kilo\byte} de Flash et \SI{43,1}{\kilo\byte} de RAM, et s'exécute en C99 sans allocation dynamique.
+
+L'étude de compression conduit à une hiérarchie claire. La quantification int8 est gratuite et doit toujours être appliquée. L'élagage non structuré est sûr jusqu'à \SI{70}{\percent} mais présente une falaise au-delà de \SI{80}{\percent}. La distillation et la factorisation à faible rang n'apportent rien sur un modèle déjà compact. Surtout, concevoir un petit modèle est bien plus efficace que compresser un gros.
+
+Trois suites s'imposent. La première est une mesure sur une vraie carte (Cortex-M4 ou ESP32), avec un front-end en virgule fixe. La deuxième est une évaluation \emph{leave-one-database-out}, pour vérifier que le modèle ne s'appuie pas sur les conditions d'acquisition. La troisième est un indice de qualité embarqué, qui permettrait au dispositif de refuser de conclure sur un signal trop bruité, une cause importante des erreurs observées.

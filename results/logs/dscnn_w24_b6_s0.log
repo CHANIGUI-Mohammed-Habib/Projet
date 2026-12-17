@@ -1,0 +1,21 @@
+dscnn_w24_b6_s0 : 5617 paramètres, config {'epochs': 40, 'batch_size': 64, 'lr': 0.003, 'weight_decay': 0.001, 'patience': 10, 'freq_mask': 4, 'kd_alpha': 0.0, 'kd_temperature': 4.0, 'seed': 0, 'num_threads': 4}
+epoch 00 loss 1.0428 val MAcc 0.8314 (Se 0.969 Sp 0.694) 31s
+epoch 01 loss 0.7436 val MAcc 0.8434 (Se 0.939 Sp 0.748) 32s
+epoch 02 loss 0.5530 val MAcc 0.8625 (Se 0.980 Sp 0.745) 33s
+epoch 03 loss 0.4783 val MAcc 0.8734 (Se 0.929 Sp 0.818) 33s
+epoch 04 loss 0.4312 val MAcc 0.8835 (Se 0.959 Sp 0.808) 33s
+epoch 05 loss 0.3970 val MAcc 0.8786 (Se 0.929 Sp 0.829) 35s
+epoch 06 loss 0.3845 val MAcc 0.9005 (Se 0.949 Sp 0.852) 34s
+epoch 07 loss 0.3767 val MAcc 0.9265 (Se 0.939 Sp 0.914) 36s
+epoch 08 loss 0.3611 val MAcc 0.9030 (Se 0.959 Sp 0.847) 35s
+epoch 09 loss 0.3531 val MAcc 0.8797 (Se 0.949 Sp 0.810) 36s
+epoch 10 loss 0.3463 val MAcc 0.9021 (Se 0.908 Sp 0.896) 34s
+epoch 11 loss 0.3370 val MAcc 0.9024 (Se 0.878 Sp 0.927) 36s
+epoch 12 loss 0.3360 val MAcc 0.8998 (Se 0.878 Sp 0.922) 35s
+epoch 13 loss 0.3263 val MAcc 0.8980 (Se 0.939 Sp 0.857) 35s
+epoch 14 loss 0.3236 val MAcc 0.8754 (Se 0.990 Sp 0.761) 35s
+epoch 15 loss 0.3186 val MAcc 0.9007 (Se 0.918 Sp 0.883) 34s
+epoch 16 loss 0.3083 val MAcc 0.8824 (Se 0.939 Sp 0.826) 35s
+epoch 17 loss 0.3113 val MAcc 0.9045 (Se 0.929 Sp 0.881) 35s
+arrêt précoce à l'époque 17
+TEST dscnn_w24_b6_s0: MAcc 0.8547 Se 0.8283 Sp 0.8811 (bonne qualité : 0.8674) en 622s

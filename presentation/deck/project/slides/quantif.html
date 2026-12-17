@@ -1,0 +1,15 @@
+<section id="quantif">
+<div class="head">
+<p class="eyebrow">Compression · quantification</p>
+<h2>L'int8 entier divise la mémoire sans perte</h2>
+</div>
+<div class="cols" style="gap:56px;align-items:center;">
+<div class="stats" style="grid-template-columns:1fr;gap:36px;">
+<div class="stat rise"><span class="num">0,000</span><span class="lbl">perte de MAcc (0,864 en fp32 comme en int8, mêmes Se et Sp)</span></div>
+<div class="stat rise d1"><span class="num teal">14,2 → 5,2 Ko</span><span class="lbl">de poids en Flash</span></div>
+<div class="stat rise d2"><span class="num teal">172 → 43 Ko</span><span class="lbl">de RAM d'activation</span></div>
+</div>
+<img class="figure rise d1" src="/_blob/001356c1bad5e20f1283d4eff96453da" alt="MAcc test en fonction de la taille mémoire de chaque variante : les élèves de 2 à 14 Ko égalent l'enseignant de 138 à 1178 Ko" style="width:100%;height:600px;">
+</div>
+<aside>Poids int8 symétriques par canal, activations int8 avec point zéro, requantification en virgule fixe comme CMSIS-NN : aucun flottant dans le réseau. Sur l'enseignant, l'int8 coûte 0,001 pour un facteur 4 en Flash. La factorisation à faible rang fait moins bien à taille égale : 343 Ko pour 0,855, contre 296 Ko pour 0,873 en int8. Le graphique résume tout : les élèves de 2 à 14 Ko sont au niveau de l'enseignant et de ses variantes de 138 à 1 178 Ko.</aside>
+</section>

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 
+import numpy as np
+
 import torch
 from torch import nn
 
@@ -198,8 +200,10 @@ def onnx_predictor(path, threads: int = 1):
     so = ort.SessionOptions()
     so.intra_op_num_threads = threads
     so.inter_op_num_threads = 1
+    so.enable_cpu_mem_arena = False  # libère les tampons entre appels : RAM bornée par le lot courant
     sess = ort.InferenceSession(str(path), so, providers=["CPUExecutionProvider"])
-    return lambda x: sess.run(None, {"logmel": x.astype("float32")})[0]
+    return lambda x: np.concatenate(
+        [sess.run(None, {"logmel": x[i : i + 32].astype("float32")})[0] for i in range(0, len(x), 32)])
 
 
 def quantize_onnx_int8(fp32_path, int8_path, calibration):

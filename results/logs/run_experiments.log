@@ -3,3 +3,32 @@ TEST teacher_s0: MAcc 0.8746 Se 0.7879 Sp 0.9612 (bonne qualité : 0.8934) en 683
 === dscnn_w24_b4_s0 (07:23) ===
 TEST dscnn_w24_b4_s0: MAcc 0.8438 Se 0.7677 Sp 0.9199 (bonne qualité : 0.8649) en 1038s
 === dscnn_w24_b4_s1 (07:40) ===
+TEST dscnn_w24_b4_s1: MAcc 0.8903 Se 0.8788 Sp 0.9018 (bonne qualité : 0.9119) en 1297s
+=== dscnn_w24_b4_s2 (08:02) ===
+TEST dscnn_w24_b4_s2: MAcc 0.8640 Se 0.8081 Sp 0.9199 (bonne qualité : 0.8895) en 819s
+=== dscnn_w24_b4_kd_s0 (08:16) ===
+TEST dscnn_w24_b4_kd_s0: MAcc 0.8475 Se 0.7778 Sp 0.9173 (bonne qualité : 0.8679) en 2750s
+=== dscnn_w24_b4_kd_s1 (09:02) ===
+TEST dscnn_w24_b4_kd_s1: MAcc 0.8647 Se 0.8586 Sp 0.8708 (bonne qualité : 0.8865) en 1052s
+=== dscnn_w24_b4_kd_s2 (09:20) ===
+TEST dscnn_w24_b4_kd_s2: MAcc 0.8867 Se 0.8586 Sp 0.9147 (bonne qualité : 0.9175) en 738s
+=== dscnn_w8_b4_s0 (09:33) ===
+TEST dscnn_w8_b4_s0: MAcc 0.8703 Se 0.9293 Sp 0.8114 (bonne qualité : 0.8878) en 559s
+=== dscnn_w16_b4_s0 (09:42) ===
+TEST dscnn_w16_b4_s0: MAcc 0.8654 Se 0.9091 Sp 0.8217 (bonne qualité : 0.8862) en 492s
+=== dscnn_w32_b4_s0 (09:51) ===
+TEST dscnn_w32_b4_s0: MAcc 0.8677 Se 0.8182 Sp 0.9173 (bonne qualité : 0.8840) en 911s
+=== dscnn_w48_b4_s0 (10:06) ===
+TEST dscnn_w48_b4_s0: MAcc 0.8856 Se 0.8384 Sp 0.9328 (bonne qualité : 0.9011) en 1808s
+=== dscnn_w24_b2_s0 (10:37) ===
+TEST dscnn_w24_b2_s0: MAcc 0.8603 Se 0.8990 Sp 0.8217 (bonne qualité : 0.8817) en 981s
+=== dscnn_w24_b6_s0 (10:53) ===
+dÃ©jÃ  fait : dscnn_w8_b4_s0
+dÃ©jÃ  fait : dscnn_w16_b4_s0
+dÃ©jÃ  fait : dscnn_w32_b4_s0
+dÃ©jÃ  fait : dscnn_w48_b4_s0
+dÃ©jÃ  fait : dscnn_w24_b2_s0
+=== dscnn_w24_b6_s0 (11:32) ===
+TEST dscnn_w24_b6_s0: MAcc 0.8547 Se 0.8283 Sp 0.8811 (bonne qualité : 0.8674) en 622s
+=== dscnn_w8_b4_kd_s0 (11:43) ===
+TEST dscnn_w8_b4_kd_s0: MAcc 0.8478 Se 0.8687 Sp 0.8269 (bonne qualité : 0.8643) en 450s
