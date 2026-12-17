@@ -114,3 +114,21 @@ def test_onnx_export_reproduces_pytorch_and_int8_stays_close(tmp_path, x):
     conv_weights = {n.input[3] for n in g.node if n.op_type == "QLinearConv"}
     dtypes = {i.name: i.data_type for i in g.initializer}
     assert conv_weights and all(dtypes[w] == onnx.TensorProto.INT8 for w in conv_weights)
+
+
+from pcg.int8_engine import quantize_dscnn
+
+
+def test_integer_only_engine_tracks_the_float_model(x):
+    model = _trained_like(DSCNN(width=16, n_blocks=3))
+    torch.manual_seed(7)
+    calib = torch.randn(64, 1, 32, 184).numpy()
+    q = quantize_dscnn(model, calib)
+    data = torch.randn(32, 1, 32, 184)
+    p_float = torch.sigmoid(model(data)).detach().numpy()
+    p_int8 = q.predict(data.numpy())
+    assert np.abs(p_float - p_int8).mean() < 0.03
+    # Poids int8 + biais int32 + multiplicateurs de requantification par canal :
+    # au moins 2x plus petit que les poids float32 (BN fusionnées).
+    fp32_bytes = footprint(fold_batchnorm(model), (1, 32, 184), weight_bits=32)["flash_bytes"]
+    assert q.flash_bytes() < 0.5 * fp32_bytes
