@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: pcg
+Version: 1.0.0
+Summary: Détection légère d'anomalies cardiaques sur PCG (PhysioNet/CinC 2016) avec compression et déploiement embarqué
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: scikit-learn
+Requires-Dist: torch
+Requires-Dist: onnx
+Requires-Dist: onnxruntime
+Requires-Dist: onnxscript
+Requires-Dist: matplotlib
+Requires-Dist: pyyaml
+Requires-Dist: tqdm
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
