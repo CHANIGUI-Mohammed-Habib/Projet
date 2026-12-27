@@ -1,6 +1,6 @@
 # Détection d'anomalies cardiaques sur PCG, modèle léger et déploiement embarqué
 
-Projet de semestre, Master 2 Ingénierie en Intelligence Artificielle. Auteur : Mohammed-Habib CHANIGUI.
+Projet de semestre, Master 2 Ingénierie en Intelligence Artificielle. Auteurs : Mohammed-Habib CHANIGUI et Adlene KERMACHE.
 
 Le projet classe des phonocardiogrammes (PCG) en **normal** ou **anormal** sur la base PhysioNet/CinC Challenge 2016. Il s'appuie sur deux choix :
 
